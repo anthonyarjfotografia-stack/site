@@ -378,14 +378,16 @@ document.getElementById('lng').addEventListener('click',e=>{const b=e.target.clo
 modeBtn.addEventListener('click',()=>{
   const apply=()=>{const d=document.documentElement.classList.toggle('dark');PC=d?'255,255,255':'18,18,18';frame(lastNow)};
   if(reduce){apply();return}
-  /* navegador sem transição nativa (safari antigo, firefox): a cor nova abre do mesmo jeito, num furo redondo que cresce numa capa da cor antiga */
-  if(!document.startViewTransition){const r=modeBtn.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y)),
-      old=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim(),cv2=document.createElement('div');
-    cv2.style.cssText=`position:fixed;inset:0;z-index:2147483646;pointer-events:none;background:${old}`;document.body.appendChild(cv2);apply();
+  const r=modeBtn.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y)),
+    old=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  /* sem a transição nativa do navegador (ou se ela falhar): uma capa da cor antiga com um furo redondo que cresce a partir do botão, mostrando a cor nova */
+  const ring=()=>{const cv2=document.createElement('div');cv2.style.cssText=`position:fixed;inset:0;z-index:2147483646;pointer-events:none;background:${old}`;document.body.appendChild(cv2);
     const t0=performance.now(),st=k=>{const e=Math.min(1,(k-t0)/1100),q=e<.5?4*e*e*e:1-(2-2*e)**3/2,rad=R*q,m=`radial-gradient(circle at ${x}px ${y}px,transparent ${rad}px,#000 ${rad+1}px)`;
-      cv2.style.webkitMaskImage=m;cv2.style.maskImage=m;if(e<1)requestAnimationFrame(st);else cv2.remove()};requestAnimationFrame(st);return}
-  const r=modeBtn.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
-  freeze=true;const vt=document.startViewTransition(apply);vt.finished.finally(()=>{freeze=false});vt.ready.then(()=>document.documentElement.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`],opacity:[.35,1]},{duration:1100,easing:'cubic-bezier(.45,0,.25,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{})});
+      cv2.style.webkitMaskImage=m;cv2.style.maskImage=m;if(e<1)requestAnimationFrame(st);else cv2.remove()};st(t0);requestAnimationFrame(st)};
+  if(!document.startViewTransition||!window.isSecureContext){apply();ring();return}
+  freeze=true;let vt;try{vt=document.startViewTransition(apply)}catch(_){freeze=false;apply();ring();return}
+  vt.finished.finally(()=>{freeze=false});
+  vt.ready.then(()=>document.documentElement.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`],opacity:[.35,1]},{duration:1100,easing:'cubic-bezier(.45,0,.25,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{freeze=false;ring()})});
 /* sobre mim: painel de clientes e revistas no estilo da interface; cada célula recebe o logo quando o arquivo chegar (logo: '' = só o rótulo) */
 const LOGOS=[['elle','img/logo-elle.png'],["harper's bazaar",'img/logo-bazaar.png'],["l'officiel",'img/logo-lofficiel.png'],['glamour','img/logo-glamour.png'],['fort','img/logo-fort.png'],['bershka','img/logo-bershka.png'],['vivara','img/logo-vivara.png'],['sony music','img/logo-sonymusic.png'],['forca','img/logo-forca.png'],['p&g','img/logo-pg.png']];
 /* carrossel: um logo de cada vez, deslizando pro lado como seleção de personagem; setas passam na mão. Sem arquivo ainda = o nome no lugar do logo */
