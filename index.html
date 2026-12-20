@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>anthony araújo — site v1</title>
+<meta name="claude:search" content="Primeira versão do site de portfólio de um fotógrafo e filmmaker de moda: fundo preto e uma esteira de fotos que anda sem parar da direita para a esquerda. Uma esfera de partículas abre a esteira, reage ao cursor e, ao bater na borda esquerda, se reorganiza numa malha de pontos em perspectiva ao longo do rodapé, que ondula de leve. Detalhes em estilo de interface de software, linhas finas e texto monoespaçado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+/* teste de cores invertidas; a versão escura era: color-scheme:dark;--bg:#050505;--ink:#ededea;--dim:rgba(237,237,234,.42);--line:rgba(237,237,234,.22) e partículas 255,255,255 */
+:root{color-scheme:light;--bg:#fafaf7;--ink:#121212;--dim:rgba(18,18,18,.5);--line:rgba(18,18,18,.22)}
+:root.dark{color-scheme:dark;--bg:#050505;--ink:#ededea;--dim:rgba(237,237,234,.42);--line:rgba(237,237,234,.22)}
+#mode{pointer-events:auto;width:9px;height:9px;padding:0;display:block;border:1px solid var(--ink);border-radius:50%;background:linear-gradient(90deg,var(--ink) 50%,transparent 50%);cursor:pointer}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+#mode:focus-visible{outline:1px solid var(--dim);outline-offset:3px}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:11px/1.4 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.02em;height:100vh;overflow:hidden}
+#orb{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+#lead{flex:none;width:100vw;display:grid;place-items:center}
+#back{position:fixed;left:22px;right:22px;bottom:41px;height:90px;z-index:6;background:none;border:0;padding:0;cursor:pointer}#back[hidden]{display:none}
+#menu{display:flex;flex-direction:column;gap:6px;text-align:center}
+#menu a{color:var(--ink);text-decoration:none;letter-spacing:.14em;padding:6px 12px;transition:opacity .2s}
+#menu:hover a{opacity:.45}#menu a:hover,#menu a:focus-visible{opacity:1;outline:none}
+.page{position:fixed;inset:0;z-index:7;display:grid;place-items:center;pointer-events:none}.page>*{pointer-events:auto}.page[hidden]{display:none}.page:not([hidden]){animation:pgin .6s ease both}@keyframes pgin{from{opacity:0}}
+#menu{transition:opacity .6s}#menu.off{opacity:0;pointer-events:none}
+.page h1{font:inherit;letter-spacing:.14em;margin:0;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.page button{position:absolute;bottom:58px;left:50%;transform:translateX(-50%);font:inherit;letter-spacing:.14em;color:var(--dim);background:none;border:0;cursor:pointer;padding:6px 12px}.page button:hover,.page button:focus-visible{color:var(--ink);outline:none}
+/* sobre mim: ficha de identidade no estilo da interface + carrossel de logos */
+.sob{display:grid;justify-items:center;gap:14px;margin-top:-40px}
+.idc{width:min(560px,88vw);border:1px solid var(--line);font-size:10.5px;letter-spacing:.05em}
+.idc-h{display:flex;justify-content:space-between;padding:6px 10px;border-bottom:1px solid var(--line);color:var(--dim);font-size:9px;letter-spacing:.16em}
+.idc-b{display:grid;grid-template-columns:112px 1fr;gap:16px;padding:14px;align-items:start}
+.ph{position:relative;width:112px;height:140px;border:1px solid var(--line);display:grid;place-items:center;color:var(--dim);font-size:8px;letter-spacing:.16em;overflow:hidden}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph::before{content:'';position:absolute;left:50%;top:50%;width:22px;height:22px;transform:translate(-50%,-50%);border:1px solid var(--line);border-radius:50%;pointer-events:none}
+.ph::after{content:'';position:absolute;inset:6px;pointer-events:none;opacity:.5;--c:linear-gradient(var(--ink),var(--ink));background:var(--c) top left/10px 1px no-repeat,var(--c) top left/1px 10px no-repeat,var(--c) top right/10px 1px no-repeat,var(--c) top right/1px 10px no-repeat,var(--c) bottom left/10px 1px no-repeat,var(--c) bottom left/1px 10px no-repeat,var(--c) bottom right/10px 1px no-repeat,var(--c) bottom right/1px 10px no-repeat}
+.code{margin:0;font:inherit;white-space:pre-wrap;line-height:1.8}
+.code .k{color:var(--dim)}.code .en{color:var(--dim)}
+.idc-f{border-top:1px solid var(--line);padding:12px 14px 14px}
+.cur{display:inline-block;width:6px;height:11px;margin-left:3px;vertical-align:-1px;background:var(--ink);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.car{width:min(560px,88vw);height:64px;display:grid;grid-template-columns:28px 1fr 28px;border:1px solid var(--line)}
+.page .car-b{position:static;transform:none;padding:0;letter-spacing:0;font:inherit;font-size:14px;color:var(--dim);background:none;border:0;cursor:pointer}.page .car-b:hover,.page .car-b:focus-visible{color:var(--ink);outline:none}
+.car-w{position:relative;overflow:hidden;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+/* seletor no meio da roleta: cantinhos de mira como o foco de câmera da referência; o logo que passa por ele cresce e acende */
+.sel{position:absolute;top:8px;bottom:8px;left:calc(33.3333% + 8px);width:calc(33.3333% - 16px);pointer-events:none;opacity:.75;--c:linear-gradient(var(--ink),var(--ink));background:var(--c) top left/9px 1px no-repeat,var(--c) top left/1px 9px no-repeat,var(--c) top right/9px 1px no-repeat,var(--c) top right/1px 9px no-repeat,var(--c) bottom left/9px 1px no-repeat,var(--c) bottom left/1px 9px no-repeat,var(--c) bottom right/9px 1px no-repeat,var(--c) bottom right/1px 9px no-repeat,var(--c) center top/1px 4px no-repeat,var(--c) center bottom/1px 4px no-repeat}
+.sel.lock{animation:lock .45s cubic-bezier(.2,.7,.3,1)}
+@keyframes lock{0%{transform:scale(1.12);opacity:.25}100%{transform:scale(1);opacity:.75}}
+.car-t{display:flex;height:100%;transition:transform .45s cubic-bezier(.65,0,.35,1)}
+.car-i{flex:0 0 33.3333%;position:relative;display:grid;place-items:center;letter-spacing:.2em;font-size:12px}
+.car-i img{max-height:16px;max-width:58%;filter:brightness(0);opacity:.3;transition:transform .45s cubic-bezier(.65,0,.35,1),opacity .45s}.car-i.on img{opacity:.95;transform:scale(1.5)}.car-t.nt img{transition:none}:root.dark .car-i img{filter:brightness(0) invert(1)}
+.car-i i{position:absolute;left:8px;bottom:5px;font-style:normal;font-size:8px;letter-spacing:.14em;color:var(--dim)}
+.logos{border:1px solid var(--line);margin-top:6px}
+.lg-h{display:flex;justify-content:space-between;padding:5px 8px;border-bottom:1px solid var(--line);color:var(--dim);font-size:9px;letter-spacing:.14em}
+.lg-g{display:grid;grid-template-columns:repeat(3,1fr)}
+.lg-c{position:relative;height:64px;display:grid;place-items:center;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.lg-c:nth-child(3n){border-right:0}.lg-c:nth-last-child(-n+3){border-bottom:0}
+.lg-c::before,.lg-c::after{content:'';position:absolute;width:5px;height:5px;border-color:var(--ink);border-style:solid;opacity:.5}
+.lg-c::before{top:4px;left:4px;border-width:1px 0 0 1px}.lg-c::after{bottom:4px;right:4px;border-width:0 1px 1px 0}
+.lg-c i{position:absolute;left:8px;bottom:4px;font-style:normal;font-size:8px;letter-spacing:.12em;color:var(--dim)}
+.lg-c img{max-width:62%;max-height:22px;filter:brightness(0);opacity:.85}:root.dark .lg-c img{filter:brightness(0) invert(1)}
+.bio{width:min(520px,84vw);display:grid;gap:22px;line-height:1.7;letter-spacing:.04em}.bio p{margin:0}.bio p[lang=en]{color:var(--dim)}
+/* loja: colunas de 3 produtos, no mesmo estilo de linhas finas da interface */
+.shop{width:min(840px,90vw);max-height:calc(100vh - 210px);overflow:auto;margin-top:-50px;border:1px solid var(--line)}
+.shop-h{display:flex;justify-content:space-between;padding:6px 10px;border-bottom:1px solid var(--line);color:var(--dim);font-size:9px;letter-spacing:.16em}
+.shop-h span:first-child{color:var(--ink)}
+.shop-g{display:grid;grid-template-columns:repeat(3,1fr)}
+.prod{border-right:1px solid var(--line)}.prod:nth-child(3n){border-right:0}
+.prod-i{position:relative;aspect-ratio:4/5;overflow:hidden;border-bottom:1px solid var(--line)}
+.prod-i img{width:100%;height:100%;object-fit:contain;padding:14%;display:block}
+/* mockups: a foto de frente aparece primeiro; passando o mouse (ou tocando no celular) aparece a de lado */
+.prod-i.mk img{position:absolute;inset:0;padding:0;object-fit:cover;transition:opacity .5s}.prod-i.mk img+img{opacity:0}.prod:hover .prod-i.mk img+img,.prod-i.mk.on img+img{opacity:1}
+/* díptico: duas fotos uma em cima da outra no mesmo item */
+.prod-i.dp>div{position:absolute;inset:14%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px}.prod-i.dp img{flex:none;height:calc(50% - 2px);width:auto;max-width:100%;padding:0;object-fit:contain}
+.prod-i::after{content:'';position:absolute;inset:6px;pointer-events:none;opacity:.5;--c:linear-gradient(var(--ink),var(--ink));background:var(--c) top left/10px 1px no-repeat,var(--c) top left/1px 10px no-repeat,var(--c) top right/10px 1px no-repeat,var(--c) top right/1px 10px no-repeat,var(--c) bottom left/10px 1px no-repeat,var(--c) bottom left/1px 10px no-repeat,var(--c) bottom right/10px 1px no-repeat,var(--c) bottom right/1px 10px no-repeat}
+.prod-t{display:flex;justify-content:space-between;padding:8px 10px;letter-spacing:.12em}
+.prod-t .soon{color:var(--dim)}
+/* featured: as matérias andam pela tela como a logo antiga de dvd, batendo nas bordas, e se afastam umas das outras pra ficarem espalhadas */
+#p-feat .fl{position:fixed;inset:0;pointer-events:none}
+.feat-l{list-style:none;margin:0;padding:0}
+.feat-l li{position:absolute;left:0;top:0;will-change:transform;z-index:2}
+/* camadas: vogue por cima de tudo, depois as da zaynara, depois as outras, e as da ofe gallery por baixo */
+.feat-l li.zy{z-index:3}.feat-l li.of{z-index:1}
+/* cada matéria é a foto usada nela, com o nome da publicação embaixo, bem pequeno */
+.feat-l a,.feat-l .fr{display:grid;gap:6px;width:96px;padding:0;border:0;background:none;color:var(--ink);text-decoration:none;pointer-events:auto}
+.feat-l img{display:block;width:100%;height:auto;outline:1px solid transparent;outline-offset:3px;transition:outline-color .2s}
+/* embaixo de cada foto vai o logo da revista, que troca junto no claro e no escuro */
+.feat-l img.lg{width:auto;height:8px;max-width:80%;outline:0;filter:brightness(0);opacity:.85}:root.dark .feat-l img.lg{filter:brightness(0) invert(1)}
+/* a vogue fica sempre parada no meio, maior; as outras batem nela como numa borda */
+.feat-l li.vg a{width:126px}.feat-l li.vg img.lg{height:16px}
+/* foto horizontal: o card fica mais largo pra imagem inteira não ficar minúscula */
+.feat-l li.hz a{width:144px}
+/* em telas grandes (tela cheia, monitor) as matérias crescem junto, pra tela não ficar vazia */
+@media(min-width:1300px){.feat-l a,.feat-l .fr{width:7.4vw}.feat-l li.vg a{width:9.7vw}.feat-l li.hz a{width:11vw}.feat-l img.lg{height:.62vw}.feat-l li.vg img.lg{height:1.2vw}.feat-l img.lg.sp,:root.dark .feat-l img.lg.sp{height:.9vw;width:.9vw}}
+.feat-l img.hd{height:auto;outline:0}
+/* capas de música: só o símbolo verde do spotify, na cor original */
+.feat-l img.lg.sp,:root.dark .feat-l img.lg.sp{filter:none;height:12px;width:12px}
+@media(max-width:600px){.feat-l img.lg.sp,:root.dark .feat-l img.lg.sp{height:9px;width:9px}}:root.dark .feat-l img.hd{filter:invert(1) hue-rotate(180deg)}
+/* manchete da matéria em cima da foto, como um anúncio flutuante */
+.feat-l .hd{font-size:7px;line-height:1.35;letter-spacing:.05em}.feat-l li.vg .hd{font-size:8px}
+.feat-l a:hover img.lg,.feat-l a:focus-visible img.lg,.feat-l .fr:hover img.lg,.feat-l .fr:focus-visible img.lg{outline-color:transparent}
+.feat-l .fv{display:grid;place-items:center;aspect-ratio:4/5;border:1px solid var(--line);font-size:10px;letter-spacing:.14em}
+.feat-l a:hover img,.feat-l a:focus-visible img,.feat-l .fr:hover img,.feat-l .fr:focus-visible img{outline-color:var(--ink)}.feat-l a:focus-visible,.feat-l .fr:focus-visible{outline:none}
+.feat-l button.fr{font:inherit;text-align:left;cursor:pointer;position:static;transform:none}
+/* bazaar impressa: a capa vira como página de revista e abre na foto */
+#bz{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:var(--bg);perspective:2400px;cursor:pointer}#bz[hidden]{display:none}
+#bz .bk{position:relative;height:min(78vh,720px,calc(44vw * 1.31));aspect-ratio:900/1180;transform-style:preserve-3d;transition:transform 1.6s cubic-bezier(.65,0,.35,1)}
+#bz img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#bz .cv{position:absolute;inset:0;z-index:2;transform-origin:left center;transform-style:preserve-3d;transition:transform 1.6s cubic-bezier(.65,0,.35,1)}
+#bz .cv img{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#bz .bf{position:absolute;inset:0;background:#ecebe6;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#bz.open .bk{transform:translateX(50%)}#bz.open .cv{transform:rotateY(-180deg)}
+@media(prefers-reduced-motion:reduce){#bz .bk,#bz .cv{transition:none}}
+.feat-l .ft,.feat-l .fd{color:var(--dim)}
+#cube{position:absolute;left:50%;top:50%;width:min(560px,82vmin);height:min(560px,82vmin);transform:translate(-50%,-50%);pointer-events:none}
+#cform{position:relative;z-index:1;display:grid;gap:18px;width:min(420px,84vw)}
+#cform label{display:grid;gap:6px;color:var(--dim);letter-spacing:.14em}
+#cform input,#cform textarea{font:inherit;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);padding:6px 0;outline:none;resize:none;border-radius:0}
+#cform input:focus,#cform textarea:focus{border-bottom-color:var(--ink)}
+#cform .send{position:static;transform:none;justify-self:start;color:var(--ink);border:1px solid var(--line);padding:8px 16px;margin-top:4px}
+#cform .send:hover,#cform .send:focus-visible{border-color:var(--ink)}
+.hud{position:fixed;z-index:30;pointer-events:none;color:var(--dim)}
+.hud a{color:var(--ink);text-decoration:none;pointer-events:auto}
+.tl{top:18px;left:22px;color:var(--ink)}
+.tr{top:18px;right:22px;text-align:right}
+.bl{bottom:18px;left:22px}
+.br{bottom:18px;right:22px;text-align:right}
+.mark{position:fixed;width:14px;height:14px;z-index:30;pointer-events:none;border-color:var(--line);border-style:solid;border-width:0}
+.m1{top:8px;left:8px;border-top-width:1px;border-left-width:1px}
+.m2{top:8px;right:8px;border-top-width:1px;border-right-width:1px}
+.m3{bottom:8px;left:8px;border-bottom-width:1px;border-left-width:1px}
+.m4{bottom:8px;right:8px;border-bottom-width:1px;border-right-width:1px}
+.foot{position:fixed;left:22px;right:22px;bottom:40px;height:1px;background:var(--line);z-index:30;pointer-events:none}
+#work{position:fixed;inset:0;z-index:5;display:grid;align-items:center}
+#strip{overflow:hidden;width:100%}
+#track{display:flex;gap:56px;width:max-content;will-change:transform}
+/* cada trabalho é um grupo: fotos do mesmo trabalho ficam juntas, e entre um trabalho e outro tem mais espaço */
+.wk{display:flex;gap:14px;flex:none}
+.tile{height:min(62vh,640px);flex:none;position:relative;cursor:crosshair}
+.tile img{height:100%;width:auto;display:block}
+.tile video{height:100%;width:auto;display:block;object-fit:cover;background:#000}
+/* bershka: oito miniaturas em duas fileiras (4 em cima, 4 embaixo) com a mesma altura das fotos: a de cima começa no topo da foto e a de baixo termina no pé.
+   do lado, um traço fino vertical com o logo da bershka deitado no meio dele, pra mostrar que são uma série */
+.bkbox{display:flex;align-items:stretch;gap:10px;flex:none}
+.bkbox canvas{display:block}
+.bkside{position:relative;width:12px;flex:none}
+.bkside:before{content:'';position:absolute;top:0;bottom:0;left:50%;border-left:1px solid var(--line)}
+.bkside span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-90deg);background:var(--bg);padding:0 10px;line-height:0}
+.bkside img{height:9px;width:auto;filter:brightness(0);opacity:.85}:root.dark .bkside img{filter:brightness(0) invert(1)}
+/* celular: mesma estética, tamanhos ajustados pra tela em pé e toques maiores */
+@media(max-width:600px){
+body{height:100dvh}
+/* no celular a esteira desce de cima pra baixo, como um vídeo rolando */
+#work{display:block}
+/* as fotos passam por trás da malha transparente e somem na linha do rodapé */
+#orb{z-index:6}
+#strip{position:absolute;top:44px;bottom:38px;left:0;right:0}
+#track{position:absolute;left:0;bottom:104px;width:100%;flex-direction:column-reverse;align-items:center;gap:40px}
+.wk{flex-direction:column-reverse;align-items:center}
+#lead{width:100%;height:calc(100dvh - 186px)}
+.tile{height:auto;width:72vw}.tile img{width:100%;height:auto}.tile video{width:100%;height:auto}
+.bkbox{width:72vw;flex-direction:column;gap:10px}
+/* no celular as fotos sobem: a linha com o logo da bershka fica em cima, na horizontal, e os vídeos ocupam a largura toda */
+.bkv{position:relative;width:100%}.bkv video{display:block;width:100%;height:auto;aspect-ratio:900/534;object-fit:cover}.bkv i{position:absolute;top:0;bottom:0;width:6px;background:var(--bg);transform:translateX(-50%)}.bkv i:nth-of-type(1){left:33.333%}.bkv i:nth-of-type(2){left:66.667%}
+.bkside{width:100%;height:12px}.bkside:before{top:50%;bottom:auto;left:0;right:0;border-left:0;border-top:1px solid var(--line)}.bkside span{transform:translate(-50%,-50%)}
+.tr{display:none}
+.tl{top:16px;left:18px}.bl{bottom:16px;left:18px}.br{bottom:16px;right:18px}
+.foot{left:18px;right:18px;bottom:38px}
+#back{left:18px;right:18px}
+#mode{position:relative;width:12px;height:12px}#mode::after{content:'';position:absolute;inset:-14px}
+#menu{gap:10px}#menu a{padding:8px 16px;font-size:12px}
+.sob{margin-top:-30px;max-height:calc(100dvh - 170px);overflow:auto;gap:12px;padding:2px 0}
+.idc{width:92vw;font-size:10px}
+.idc-b{grid-template-columns:84px 1fr;gap:12px;padding:12px}
+.ph{width:84px;height:105px}
+.car{width:92vw;height:56px}
+.shop{width:92vw;max-height:calc(100dvh - 170px);margin-top:-30px}
+.shop-g{grid-template-columns:repeat(2,1fr)}
+.prod:nth-child(3n){border-right:1px solid var(--line)}.prod:nth-child(2n){border-right:0}
+#cform{width:86vw}
+.feat-l a,.feat-l .fr{width:62px}.feat-l img.lg{height:6px}.feat-l li.vg a{width:80px}.feat-l li.vg img.lg{height:11px}.feat-l li.hz a{width:92px}.feat-l .hd{font-size:6px}.feat-l li.vg .hd{font-size:7px}
+#cform input,#cform textarea{font-size:16px}
+#cube{width:92vmin;height:92vmin}
+button,a{touch-action:manipulation}
+}
+</style>
+</head>
+<body>
+<canvas id="orb" aria-hidden="true"></canvas>
+<div class="mark m1"></div><div class="mark m2"></div><div class="mark m3"></div><div class="mark m4"></div>
+<div class="hud tl">anthony araújo</div>
+<div class="hud tr">foto / filme</div>
+<div class="hud bl"><button id="mode" type="button" aria-label="trocar entre claro e escuro"></button></div>
+<div class="foot"></div>
+<div class="hud br" id="tc">00:00:00:00</div>
+
+<button id="back" aria-label="voltar ao menu" hidden></button>
+<section class="page" id="p-loja" hidden><div class="shop">
+<div class="shop-h"><span>loja</span></div>
+<div class="shop-g">
+<div class="prod"><div class="prod-i mk"><img src="img/mk-rochas-frente.jpg" alt="print digital"><img src="img/mk-rochas-lado.jpg" alt=""></div><div class="prod-t"><span>print digital</span><span class="soon">em breve</span></div></div>
+<div class="prod"><div class="prod-i mk"><img src="img/mk-rocha-cinza-frente.jpg" alt="print digital"><img src="img/mk-rocha-cinza-lado.jpg" alt=""></div><div class="prod-t"><span>print digital</span><span class="soon">em breve</span></div></div>
+<div class="prod"><div class="prod-i mk"><img src="img/mk-capim-frente.jpg" alt="print digital"><img src="img/mk-capim-lado.jpg" alt=""></div><div class="prod-t"><span>print digital</span><span class="soon">em breve</span></div></div>
+<div class="prod"><div class="prod-i mk"><img src="img/mk-paredoes-frente.jpg" alt="print digital, díptico"><img src="img/mk-paredoes-lado.jpg" alt=""></div><div class="prod-t"><span>print digital</span><span class="soon">em breve</span></div></div>
+<div class="prod"><div class="prod-i mk"><img src="img/mk-floresta-frente.jpg" alt="print digital"><img src="img/mk-floresta-lado.jpg" alt=""></div><div class="prod-t"><span>print digital</span><span class="soon">em breve</span></div></div>
+<div class="prod"><div class="prod-i"><img src="img/ofe-19.jpg" alt="camiseta com foto"></div><div class="prod-t"><span>camiseta</span><span class="soon">em breve</span></div></div>
+</div></div></section>
+<section class="page" id="p-feat" hidden><div class="fl" id="fl"><ol class="feat-l">
+<li><a href="https://revistahibrida.com.br/revista/edicao-11-bandeiras/gabriel-santana-perfil/" target="_blank" rel="noopener"><img src="img/feat-hibrida-gabriel.jpg" width="493" height="740" alt="gabriel santana na revista híbrida"><img class="lg" src="img/logo-hibrida.png" alt="revista híbrida"></a></li>
+<li class="hz"><a href="https://www.fortmagazine.com/echo/" target="_blank" rel="noopener"><img class="hd" src="img/hd-fort.png" width="200" height="64" alt="echo" style="width:26%"><img src="img/feat-fort.jpg" width="839" height="560" alt="echo na fort magazine"><img class="lg" src="img/logo-fort.png" alt="fort magazine"></a></li>
+<li class="zy"><a href="https://rollingstone.com.br/musica/futuro-da-musica-conheca-os-25-artistas-selecionados-em-2025/" target="_blank" rel="noopener"><img class="hd" src="img/hd-rs.png" width="440" height="43" alt="futuro da música: conheça os 25 artistas selecionados em 2025"><img src="img/feat-rs.jpg" width="560" height="700" alt="zaynara na rolling stone brasil"><img class="lg" src="img/logo-rs.png" alt="rolling stone brasil"></a></li>
+<li><button type="button" class="fr" id="bz-open"><img src="img/feat-bazaar-man.jpg" width="560" height="720" alt="forca x tz da coronel na harper's bazaar man impressa"><img class="lg" src="img/logo-bazaar.png" alt="harper's bazaar man"></button></li>
+<li><a href="https://glamour.globo.com/lifestyle/noticia/2026/01/gabriela-medeiros-quero-interpretar-uma-mulher-em-que-a-historia-nao-seja-pautada-na-identidade-de-genero.ghtml" target="_blank" rel="noopener"><img class="hd" src="img/hd-glamour.png" width="440" height="125" alt="gabriela medeiros: quero interpretar uma mulher em que a história não seja pautada na identidade de gênero"><img src="img/feat-glamour.jpg" width="560" height="694" alt="gabriela medeiros na glamour"><img class="lg" src="img/logo-glamour.png" alt="glamour"></a></li>
+<li><a href="https://revistahibrida.com.br/revista/ivana-wonder-perfil/" target="_blank" rel="noopener"><img class="hd" src="img/hd-hibrida-ivana.png" width="440" height="61" alt="o subconsciente nostálgico e melancólico de ivana wonder"><img src="img/feat-hibrida-ivana.jpg" width="560" height="734" alt="ivana wonder na revista híbrida"><img class="lg" src="img/logo-hibrida.png" alt="revista híbrida"></a></li>
+<li class="zy"><a href="https://elle.com.br/cultura/zaynara" target="_blank" rel="noopener"><img class="hd" src="img/hd-elle.png" width="440" height="165" alt="do pará para o rock in rio, zaynara é estrela pop em ascensão"><img src="img/semnome-e82c.jpg" width="1120" height="1400" alt="zaynara na elle brasil"><img class="lg" src="img/logo-elle.png" alt="elle brasil"></a></li>
+<li class="of"><a href="https://harpersbazaar.uol.com.br/moda/casa-de-criadores-conheca-os-estreantes-da-54a-edicao-do-evento/" target="_blank" rel="noopener"><img class="hd" src="img/hd-bazaar-online.png" width="440" height="79" alt="casa de criadores: conheça os estreantes da 54ª edição do evento"><img src="img/feat-bazaar-online.jpg" width="560" height="372" alt="ofe gallery na harper's bazaar brasil"><img class="lg" src="img/logo-bazaar.png" alt="harper's bazaar brasil"></a></li>
+<li class="of"><div class="fr" role="link" tabindex="0" style="cursor:pointer" onclick="window.open('https://harpersbazaar.uol.com.br/moda/conheca-cinco-marcas-nacionais-que-mexem-com-o-conceito-de-moda-que-conhecemos/','_blank','noopener')"><img class="hd" src="img/hd-bazaar-cinco.png" width="440" height="120" alt="conheça cinco marcas nacionais que mexem com o conceito de moda que conhecemos"><img src="img/feat-bazaar-cinco.jpg" width="376" height="560" alt="ofe gallery na harper's bazaar brasil, cinco marcas nacionais"><img class="lg" src="img/logo-bazaar.png" alt="harper's bazaar brasil"></div></li>
+<li class="of"><a href="https://ffw.com.br/materias/verao-4-marcas-e-designers-que-sao-a-cara-do-verao-brasileiro/" target="_blank" rel="noopener"><img class="hd" src="img/hd-ffw.png" width="440" height="152" alt="verão: 4 marcas e designers que são a cara do verão brasileiro"><img src="img/feat-ffw.jpg" width="364" height="560" alt="ofe gallery na ffw"><img class="lg" src="img/logo-ffw.png" alt="ffw"></a></li>
+<li><a href="https://topview.com.br/fashion/moda/forca-studio-lanca-colecao-inspirada-no-imaginario-maritimo/" target="_blank" rel="noopener"><img class="hd" src="img/hd-topview.png" width="440" height="99" alt="forca studio lança coleção inspirada no imaginário marítimo"><img src="img/feat-topview.jpg" width="528" height="740" alt="coleção private waters da forca studio na topview"><img class="lg" src="img/logo-topview.png" alt="topview"></a></li>
+<li><a href="https://open.spotify.com/track/3fzWEhohdeEF6Z9aBrBCno" target="_blank" rel="noopener"><img src="img/feat-kawasaki.jpg" width="560" height="560" alt="capa de kawasaki, wes e urias"><img class="lg sp" src="img/icon-spotify.png" alt="spotify"></a></li>
+<li><a href="https://open.spotify.com/track/1wy2PabZJNphmLijlwsQkv" target="_blank" rel="noopener"><img src="img/feat-5estrelas.jpg" width="560" height="560" alt="capa de 5 estrelas, zaynara e tierry"><img class="lg sp" src="img/icon-spotify.png" alt="spotify"></a></li>
+<li class="vg"><a href="https://vogue.globo.com/moda/como-usar/noticia/2023/08/jorts-saiba-como-usar-a-peca-que-vai-dominar-o-verao-2024.ghtml" target="_blank" rel="noopener"><img class="hd" src="img/hd-vogue.png" width="640" height="78" alt="jorts: saiba como usar a peça que vai dominar o verão 2024"><img src="img/feat-vogue.jpg" width="448" height="560" alt="felipe fanaia na vogue brasil"><img class="lg" src="img/logo-vogue.png" alt="vogue brasil"></a></li>
+</ol></div></section>
+<div id="bz" hidden aria-label="harper's bazaar man impressa"><div class="bk"><img class="pg" src="img/bazaar-pagina.jpg" alt="página forca x tz da coronel, foto anthony araújo"><div class="cv"><img src="img/bazaar-capa.jpg" alt="capa harper's bazaar man brasil, abril e maio de 2025"><i class="bf"></i></div></div></div>
+<section class="page" id="p-contato" hidden><canvas id="cube" aria-hidden="true"></canvas><form id="cform" novalidate><label>nome<input name="nome" autocomplete="name" required></label><label>e-mail<input name="email" type="email" autocomplete="email" required></label><label>mensagem<textarea name="msg" rows="4" required></textarea></label><button type="submit" class="send">enviar</button></form></section>
+<section class="page" id="p-sobre" hidden><div class="sob">
+<div class="idc"><div class="idc-h"><span>ident / file</span><span id="idc-t">--:--:--</span></div>
+<div class="idc-b"><div class="ph" id="ph"><img src="img/retrato.jpg" alt="anthony araújo"></div>
+<pre class="code"><span class="k">name     ::</span> anthony araújo
+<span class="k">role     ::</span> fotografia / filme / direção de conteúdo
+<span class="k">base     ::</span> são paulo / worldwide
+<span class="k">field    ::</span> moda, beleza, retrato, imagem conceitual</pre></div>
+<pre class="code idc-f"><span class="k">// pt</span>
+anthony araújo faz fotografia, filme e direção de conteúdo, baseado em são paulo e trabalhando no mundo todo.
+moda, beleza, retrato e imagem conceitual.
+<span class="k">// en</span>
+<span class="en">anthony araújo works in photography, film and content direction, based in são paulo, working worldwide.
+fashion, beauty, portraiture and conceptual imagery.</span></pre></div>
+<div class="car" aria-label="clientes e publicações"><button type="button" class="car-b" id="car-p" aria-label="anterior">&lsaquo;</button><div class="car-w"><div class="car-t" id="car-t"></div></div><button type="button" class="car-b" id="car-n" aria-label="próximo">&rsaquo;</button></div>
+</div></section>
+<section id="work" aria-label="trabalhos"><div id="strip"><div id="track"></div></div></section>
+
+
+<script>
+{
+const works=[
+  {name:'sem título',imgs:['semnome-0673']},
+  {bk:1},
+  {name:'elle — zaynara',imgs:['semnome-e82c']},
+  {name:'harper’s bazaar — vivi',vid:'mv-vivi'},
+  {name:'fort magazine — echo',imgs:['semnome-0209']},
+  {name:'elle baltic',vid:'mv-elle-baltic'},
+  {name:'glamour',imgs:['glamour-3118']},
+  {name:'forca',imgs:['forca-2150','forca-12','forca-9']},
+  {name:'libre — fire & flames',vid:'mv-libre'},
+  {name:'ofe gallery',imgs:['ofe-09224','ofe-19']},
+  {name:'vídeo',vid:'mv-dda'},
+  {name:'sem título',imgs:['semnome-1259']},
+  {name:'vídeo',vid:'mv-0e1c'},
+  {name:'any gabrielly',imgs:['any-gabrielly']},
+  {name:'vídeo',vid:'mv-3ece',ar:'4/5'},
+  {name:'sem título',imgs:['semnome-1200']},
+  {name:'vídeo',vid:'mv-210f'}
+];
+const src=n=>'img/'+n+'.jpg';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* durante a troca de cor tudo fica parado no lugar, pra imagem de antes e a de depois baterem certinho */
+let freeze=false,cubeT=0,lastNow=0;
+
+/* uma esteira só: um espaço vazio do tamanho da tela (onde a esfera começa) e as fotos logo atrás */
+const BKG=3;
+const bkRow='<div class="bkbox"><div class="bkside"><span><img src="img/logo-bershka.png" alt="bershka"></span></div><canvas aria-label="bershka"></canvas></div>';
+const tiles=works.map(w=>'<div class="wk">'+(w.bk?bkRow:w.vid?`<div class="tile mv" tabindex="0"><video src="img/${w.vid}.mp4" poster="img/${w.vid}.jpg" style="aspect-ratio:${w.ar||'9/16'}" muted loop playsinline preload="none" aria-label="${esc(w.name)}"></video></div>`:w.imgs.map(n=>`<div class="tile" tabindex="0"><img src="${src(n)}" alt="${esc(w.name)}"></div>`).join(''))+'</div>').join('');
+const track=document.getElementById('track'),strip=document.getElementById('strip');
+track.innerHTML='<div id="lead"><nav id="menu" aria-label="menu"><a href="#work" id="go">portfólio</a><a href="#sobre" data-page="p-sobre">sobre mim</a><a href="#featured" data-page="p-feat">featured</a><a href="#contato" data-page="p-contato">contato</a><a href="#loja" data-page="p-loja">loja</a></nav></div>'+tiles+tiles;
+const lead=document.getElementById('lead');
+/* bershka: as 8 miniaturas vêm de um vídeo só (uma grade 4x2 já montada), desenhado num canvas.
+   assim o celular decodifica um vídeo em vez de oito; cada leva dura 7 s e passa pra próxima sem piscar */
+const bkM=matchMedia('(max-width:600px)').matches;
+const vmute=v=>{v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','')};
+if(bkM){
+/* celular: sem canvas. cada bloco da bershka mostra direto o vídeo com 3 lado a lado (6 levas), e duas faixas da cor do fundo fazem o espaço entre eles */
+const vs=[...track.querySelectorAll('.bkbox canvas')].map(c=>{const w=document.createElement('div');w.className='bkv';const v=document.createElement('video');vmute(v);v.preload='auto';v.poster='img/bkm-1.jpg';v.src='img/bkm-1.mp4';w.append(v,document.createElement('i'),document.createElement('i'));c.replaceWith(w);return v});
+let bkS=0,bkT=0;const on=new Set();
+vs.forEach(v=>v.addEventListener('ended',()=>{if(!on.has(v)||performance.now()-bkT<1000)return;bkT=performance.now();bkS=(bkS+1)%6;vs.forEach(x=>{x.poster='img/bkm-'+(bkS+1)+'.jpg';x.src='img/bkm-'+(bkS+1)+'.mp4';if(on.has(x)&&!reduce)x.play().catch(()=>{})})}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){on.add(v);if(!reduce)v.play().catch(()=>{})}else{on.delete(v);v.pause()}}),{rootMargin:'150px'});
+vs.forEach(v=>io.observe(v));
+}else{
+const bkC=[...track.querySelectorAll('.bkbox canvas')],bkVid=document.createElement('video');
+bkVid.muted=true;bkVid.defaultMuted=true;bkVid.setAttribute('muted','');bkVid.playsInline=true;bkVid.setAttribute('playsinline','');bkVid.setAttribute('webkit-playsinline','');bkVid.preload='auto';
+bkVid.style.cssText='position:fixed;left:0;top:0;width:4px;height:4px;opacity:.01;pointer-events:none;z-index:-1';document.body.appendChild(bkVid);
+let bkS=0,bkVis=0;const bkImg=new Image();
+const BKC=4,BKR=2,BKN=BKG,BKP='img/bkg-';
+const bkSize=()=>{const g=6,dpr=Math.min(2,devicePixelRatio||1);
+  bkC.forEach(c=>{let cw,ch;ch=(Math.min(innerHeight*.62,640)-g)/2;cw=ch*9/16
+    const W=BKC*cw+(BKC-1)*g,H=BKR*ch+(BKR-1)*g;c.style.width=W+'px';c.style.height=H+'px';c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);c._g={cw,ch,g,dpr}})};
+/* desenha só nos quadros que estão na tela */
+const bkDraw=(s,all)=>{const sw=s.videoWidth||s.naturalWidth,sh=s.videoHeight||s.naturalHeight;if(!sw)return;const tw=sw/BKC,th=sh/BKR;
+  bkC.forEach(c=>{if(!all&&!bkOn.has(c))return;const x=c.getContext('2d'),{cw,ch,g,dpr}=c._g;
+    for(let i=0;i<BKC*BKR;i++){const a=i%BKC,b=(i/BKC)|0;x.drawImage(s,a*tw,b*th,tw,th,a*(cw+g)*dpr,b*(ch+g)*dpr,cw*dpr,ch*dpr)}})};
+const bkLoad=()=>{bkVid.src=BKP+(bkS+1)+'.mp4';if(!reduce&&bkVis)bkVid.play().catch(()=>{})};
+bkVid.addEventListener('ended',()=>{bkS=(bkS+1)%BKN;bkLoad()});
+if('requestVideoFrameCallback' in bkVid){const f=()=>{bkDraw(bkVid);bkVid.requestVideoFrameCallback(f)};bkVid.requestVideoFrameCallback(f)}
+else{const f=()=>{if(!bkVid.paused&&bkVid.readyState>=2)bkDraw(bkVid);requestAnimationFrame(f)};requestAnimationFrame(f)}
+const bkOn=new Set(),bkIO=new IntersectionObserver(es=>{es.forEach(e=>{e.isIntersecting?bkOn.add(e.target):bkOn.delete(e.target)});bkVis=bkOn.size;if(bkVis&&!reduce)bkVid.play().catch(()=>{});else if(!bkVis)bkVid.pause()});
+bkC.forEach(c=>bkIO.observe(c));
+bkSize();bkImg.onload=()=>{if(bkVid.readyState<2)bkDraw(bkImg,1)};bkImg.src=BKP+'1.jpg';bkLoad();
+/* no celular a barra do navegador muda a altura ao rolar: só refaz o tamanho quando a largura muda */
+let bkW=innerWidth;addEventListener('resize',()=>{if(innerWidth===bkW)return;bkW=innerWidth;bkSize();bkDraw(bkVid.readyState>=2?bkVid:bkImg,1)});
+}
+document.querySelectorAll('.prod-i.mk').forEach(e=>e.addEventListener('click',()=>e.classList.toggle('on')));
+/* vídeos de revista: cada um roda sozinho em loop, sem som, só enquanto está na tela */
+/* o iphone só deixa o vídeo tocar sozinho se ele estiver mudo de verdade (a propriedade, não só o atributo) e dentro da página */
+const mvIO=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!reduce){v.muted=true;v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{rootMargin:bkM?'150px':'200px'});
+track.querySelectorAll('.tile video').forEach(v=>{v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');mvIO.observe(v)});
+
+
+/* a esteira anda da direita para a esquerda; as fotos seguem sem fim */
+let off=0,S=0,P=0,trav=0,paused=false,started=false,bk=0,bo=0,btv=0,bt0=0,go=0,g0=0,gt=0,last=performance.now();let vert=false;const spd=()=>reduce?0:vert?62:38;
+const measure=()=>{vert=matchMedia('(max-width:600px)').matches;const L=vert?lead.offsetHeight:lead.offsetWidth,g=parseFloat(getComputedStyle(track)[vert?'rowGap':'columnGap'])||0;S=L+g;P=((vert?track.scrollHeight:track.scrollWidth)-L)/2};
+addEventListener('load',measure);addEventListener('resize',measure);
+track.querySelectorAll('img').forEach(i=>i.addEventListener('load',measure));
+const loop=t=>{const dt=Math.min(64,t-last)/1000;last=t;if(freeze){requestAnimationFrame(loop);return}
+  if(!P)measure();
+  
+  if(bk){const e=Math.min(1,(t-bt0)/2200),q=e<.5?4*e*e*e:1-(2-2*e)**3/2;off=bo*(1-q);trav=btv*(1-q);if(e>=1)bk=0}else if(go&&P){const e=Math.min(1,(t-gt)/2200),q=e<.5?4*e*e*e:1-(2-2*e)**3/2,v=g0+(S-g0)*q-trav;off-=v;trav+=v;if(e>=1)go=0}else if(started&&!paused&&P){const v=spd()*dt;off-=v;trav+=v;if(off<=-(S+P+(vert?170:0)))off+=P}
+  track.style.transform=vert?`translateY(${-off}px)`:`translateX(${off}px)`;
+  requestAnimationFrame(loop)};
+requestAnimationFrame(loop);
+/* só o mouse pausa sobre o menu; no celular o toque deixava a esteira parada, porque o dedo nunca "sai" de cima */
+track.addEventListener('pointerover',e=>{paused=e.pointerType==='mouse'&&!!e.target.closest('#menu a')});
+document.getElementById('go').addEventListener('click',e=>{e.preventDefault();if(!started&&!bk){started=true;paused=false;document.getElementById('back').hidden=false;go=1;g0=trav;gt=performance.now();lz=1}});
+track.addEventListener('mouseleave',()=>{paused=false});
+/* loja e sobre mim: por enquanto só uma página vazia, com o caminho de volta ao menu */
+const pages=[...document.querySelectorAll('.page')];
+const closePages=()=>{pages.forEach(p=>p.hidden=true);paused=false};
+/* sobre mim, contato e loja fazem o mesmo da bola pra malha que o portfólio; o conteúdo fica em cima e clicar na malha volta pro menu */
+let pg=null,pgT=0;const menuEl=document.getElementById('menu');
+track.querySelectorAll('[data-page]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(started||bk||pg)return;
+  pg=a.dataset.page;menuEl.classList.add('off');
+  /* a página só aparece depois que a bola termina de descer e virar malha, pra não embaralhar */
+  const el=document.getElementById(pg);clearTimeout(pgT);pgT=setTimeout(()=>{if(pg===el.id)el.hidden=false},reduce?0:2000);
+  document.getElementById('back').hidden=false;lz=1}));
+addEventListener('keydown',e=>{if(e.key==='Escape'){const b=document.getElementById('back');if(!b.hidden)b.click()}});
+/* contato: por enquanto o enviar abre o e-mail já preenchido com os dados; o envio direto entra quando o site for pro domínio */
+document.getElementById('cform').addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+  if(!f.reportValidity())return;
+  const nome=f.nome.value.trim(),email=f.email.value.trim(),msg=f.msg.value.trim();
+  location.href='mailto:contato@anthonyaraujo.com?subject='+encodeURIComponent('contato pelo site — '+nome)+'&body='+encodeURIComponent(msg+'\n\n'+nome+'\n'+email)});
+
+/* esfera de partículas: anda com a esteira, bate na borda esquerda
+   e as partículas se reorganizam em duas faixas, em cima e embaixo, deixando o meio livre */
+const cv=document.getElementById('orb'),cx=cv.getContext('2d');
+const N=10000,EDGE=10;
+const g=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*v)};
+const X=new Float32Array(N),Y=new Float32Array(N),Z=new Float32Array(N),B=new Float32Array(N),SZ=new Float32Array(N),
+  TX=new Float32Array(N),TY=new Float32Array(N),FX=new Float32Array(N),FY=new Float32Array(N),T0=new Float64Array(N),DU=new Float32Array(N),
+  ST=new Uint8Array(N),PH=new Float32Array(N),ND=new Int32Array(N);
+/* malha de pontos no rodapé, limpa e regular como na referência, de ponta a ponta (lado do contato ao lado do timecode).
+   Ela não existe antes: começa vazia e é montada só pelas partículas que saem da bola.
+   Cada ponto da malha recebe exatamente K partículas, então M*K = N: tudo que sai da bola fica na malha, nada some.
+   Os pontos se completam da esquerda para a direita, na ordem em que a bola se esvazia. */
+const C=250,RW=10,M=C*RW,K=N/M,order=[];
+for(let c=0;c<C;c++){const r=[...Array(RW).keys()];for(let i=RW-1;i>0;i--){const j=Math.random()*(i+1)|0;[r[i],r[j]]=[r[j],r[i]]}r.forEach(v=>order.push(v*C+c))}
+let cnt=0,fs=0,lz=0,PC='18,18,18';
+/* botãozinho no canto de cima: alterna o site inteiro entre claro e escuro; as fotos ficam sempre com a cor original */
+/* a cor nova abre num círculo que cresce a partir do botão até cobrir a tela, em 1 s, igual nos dois sentidos */
+const modeBtn=document.getElementById('mode');
+modeBtn.addEventListener('click',()=>{
+  const apply=()=>{const d=document.documentElement.classList.toggle('dark');PC=d?'255,255,255':'18,18,18';frame(lastNow)};
+  if(!document.startViewTransition||reduce){apply();return}
+  const r=modeBtn.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+  freeze=true;const vt=document.startViewTransition(apply);vt.finished.finally(()=>{freeze=false});vt.ready.then(()=>document.documentElement.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`],opacity:[.35,1]},{duration:1100,easing:'cubic-bezier(.45,0,.25,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{})});
+/* sobre mim: painel de clientes e revistas no estilo da interface; cada célula recebe o logo quando o arquivo chegar (logo: '' = só o rótulo) */
+const LOGOS=[['elle','img/logo-elle.png'],["harper's bazaar",'img/logo-bazaar.png'],["l'officiel",'img/logo-lofficiel.png'],['glamour','img/logo-glamour.png'],['fort','img/logo-fort.png'],['bershka','img/logo-bershka.png'],['vivara','img/logo-vivara.png'],['sony music','img/logo-sonymusic.png'],['forca','img/logo-forca.png'],['p&g','img/logo-pg.png']];
+/* carrossel: um logo de cada vez, deslizando pro lado como seleção de personagem; setas passam na mão. Sem arquivo ainda = o nome no lugar do logo */
+const carT=document.getElementById('car-t'),pSob=document.getElementById('p-sobre');let lgI=0;
+/* 3 logos de cada vez, passando de um em um sem fim: os 3 primeiros se repetem no final e o carrossel volta pro começo sem ninguém ver */
+const L=LOGOS.length;
+carT.innerHTML=[...LOGOS,...LOGOS.slice(0,3)].map(([n,f])=>`<div class="car-i">${f?`<img src="${f}" alt="${n}">`:n}</div>`).join('');
+const setX=(i,anim)=>{carT.classList.toggle('nt',!anim);carT.style.transition=anim?'':'none';carT.style.transform=`translateX(${-i*100/3}%)`;[...carT.children].forEach((c,k)=>c.classList.toggle('on',k===i+1));if(!anim){void carT.offsetWidth;carT.classList.remove('nt')}};
+setX(0,false);
+const lgGo=n=>{if(n<0){setX(L,false);void carT.offsetWidth;n=L-1}lgI=n;setX(lgI,true);if(lgI>=L)setTimeout(()=>{if(lgI>=L){lgI=0;setX(0,false)}},470)};
+document.getElementById('car-p').addEventListener('click',()=>lgGo(lgI-1));document.getElementById('car-n').addEventListener('click',()=>lgGo(lgI+1));
+setInterval(()=>{if(!pSob.hidden&&!reduce&&!freeze)lgGo(lgI+1)},1400);
+const idcT=document.getElementById('idc-t');setInterval(()=>{if(!pSob.hidden){const d=new Date(),z=v=>String(v).padStart(2,'0');idcT.textContent=`${z(d.getHours())}:${z(d.getMinutes())}:${z(d.getSeconds())}`}},1000);
+/* contato: cubo feito de pontinhos (referência dele, sem a esfera do meio): cada face é uma grade fina de pontos,
+   cantos com pontos maiores, alguns pontos soltos perto dos cantos; gira devagar e, de tempos em tempos,
+   as faces se afastam em planos separados e voltam a se juntar */
+const cb=document.getElementById('cube'),cc=cb.getContext('2d'),pcon=document.getElementById('p-contato');
+const CG=22,CQ=[];for(let f=0;f<6;f++){const ax=f>>1,sg=f&1?1:-1;for(let i=0;i<CG;i++)for(let j=0;j<CG;j++){const u=-1+2*i/(CG-1),v=-1+2*j/(CG-1),p=[0,0,0];p[ax]=sg;p[(ax+1)%3]=u;p[(ax+2)%3]=v;const n=[0,0,0];n[ax]=sg;CQ.push([p,n,.6+Math.random()*.4])}}
+const CK=[];for(const x of[-1,1])for(const y of[-1,1])for(const z of[-1,1])CK.push([x,y,z]);
+const CF=[[1.5,1.25,-1.1],[-1.4,-1.5,1.2],[1.3,-1.45,1.35],[-1.55,1.2,-1.3],[.2,1.7,1.1],[-1.1,.3,-1.7]];
+const cubeLoop=now=>{requestAnimationFrame(cubeLoop);if(pcon.hidden)return;
+  const dp=Math.min(2,devicePixelRatio||1),s=cb.clientWidth*dp;if(!s)return;if(cb.width!==s){cb.width=cb.height=s}
+  if(!freeze)cubeT=now;const t=reduce?0:cubeT,ay=t*.00022,ax=.5+Math.sin(t*.00013)*.25,cy=Math.cos(ay),sy=Math.sin(ay),cxr=Math.cos(ax),sxr=Math.sin(ax),sc=s*.24;
+  const sep=reduce?0:Math.max(0,Math.sin(t*.00045))**4*.45;
+  const pr=(x,y,z)=>{const x1=x*cy-z*sy,z1=x*sy+z*cy,y1=y*cxr-z1*sxr,z2=y*sxr+z1*cxr,k=3.4/(3.4+z2);return[s/2+x1*sc*k,s/2+y1*sc*k,z2]};
+  cc.clearRect(0,0,s,s);
+  for(const[p,n,b]of CQ){const[x,y,z]=pr(p[0]+n[0]*sep,p[1]+n[1]*sep,p[2]+n[2]*sep),a=b*(.42-z*.14);cc.fillStyle=`rgba(${PC},${a})`;cc.fillRect(x-.6*dp,y-.6*dp,1.2*dp,1.2*dp)}
+  cc.fillStyle=`rgba(${PC},.85)`;
+  for(const[x0,y0,z0]of CK){const[x,y]=pr(x0*(1+sep),y0*(1+sep),z0*(1+sep));cc.beginPath();cc.arc(x,y,2.2*dp,0,6.2832);cc.fill()}
+  for(const[x0,y0,z0]of CF){const[x,y]=pr(x0,y0,z0);cc.beginPath();cc.arc(x,y,1.8*dp,0,6.2832);cc.fill()}};
+requestAnimationFrame(cubeLoop);
+
+const NX=new Float32Array(M),NY=new Float32Array(M),NDp=new Float32Array(M);
+/* duas cúpulas suaves (uma perto de cada ponta) sobem e descem em tempos diferentes e a superfície ondula de leve */
+const nodes=(vw,b1,b2,t)=>{const Wp=vw-44,Hp=b2-b1,Aa=.6+.4*Math.sin(t*.0012),Ab=.6+.4*Math.sin((t+1700)*.0012);
+  for(let n=0;n<M;n++){const U=Math.min(1,Math.max(0,fs-1-(n%C))/(C-1)),v=((n/C)|0)/(RW-1),d=1+v*.55,f=(1/d-1/1.55)/(1-1/1.55);
+    const ra=((U-.34)*3.2)**2+((v-.5)*1.1)**2,rb=((U-.66)*3.2)**2+((v-.5)*1.1)**2;
+    const s0=.5+.5*Math.sin(U*15.708+v*.8-t*.0012),sp=Math.abs(Math.sin(U*47.12+v*1.3-t*.0036))**10;
+    const h=s0**(1+4*v)*(1+.5*v)+.05*Math.sin(U*18+v*4-t*.001375);
+    const eU=Math.min(1,Math.min(U,1-U)/.12),w=.35+.65*eU*eU*(3-2*eU),m=b2;
+    NX[n]=vw/2+(U-.5)*(vw+8);NY[n]=m+(b2-Hp*.62*(1-f)-m)*w-h*(.08+.92*v**1.5)*Hp*.42/d*w;NDp[n]=d}};
+for(let i=0;i<N;i++){const u=Math.random()*2-1,y=Math.random()<.6?u:Math.sign(u)*(1-Math.min(1,Math.abs(g()*.16))),r=Math.sqrt(Math.max(0,1-y*y)),a=Math.random()*6.2832;
+  const j=1+g()*.03+(Math.random()<.035?.04+Math.random()*.18:0);
+  X[i]=Math.cos(a)*r*j;Y[i]=y*j;Z[i]=Math.sin(a)*r*j;B[i]=.35+Math.random()*.65;SZ[i]=[1,1,1,1.4,1.8][i%5];
+  PH[i]=Math.random()*6.2832;ND[i]=-1}
+let W=0,H=0,dpr=1;
+const size=()=>{dpr=Math.min(2,devicePixelRatio||1);W=cv.width=innerWidth*dpr;H=cv.height=innerHeight*dpr};size();addEventListener('resize',size);
+let mx=-1e4,my=-1e4,sx=-1e4,sy=-1e4,tx=0,ty=0,rot=0;
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
+addEventListener('pointerleave',()=>{mx=my=-1e4});
+/* no celular o dedo faz o papel do cursor: a bola reage enquanto o dedo arrasta e volta ao normal quando solta */
+addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')mx=my=-1e4});addEventListener('pointercancel',()=>{mx=my=-1e4});
+const frame=now=>{
+  const vw=innerWidth,vh=innerHeight,sr=strip.getBoundingClientRect(),sh=sr.height||vh*.6;
+  /* malha só embaixo, entre as fotos e a linha do rodapé */
+  const b2=vh-48,b1=vert?b2-82:Math.min(b2-12,Math.max(sr.bottom+12,b2-90));
+  const R=Math.min(sh*.4,vw*.36),ccx=vert?vw/2:vw/2-trav,ccy=vert?sr.top+(sh-104)/2+trav:(sr.top+sh/2||vh/2);
+  if(mx>-1e3){sx+=(mx-sx)*.15;sy+=(my-sy)*.15;tx+=((mx/vw-.5)*.6-tx)*.05;ty+=((my/vh-.5)*.5-ty)*.05}else{sx=sy=-1e4;tx*=.95;ty*=.95}
+  if(!reduce)rot+=.0035;
+  const rr=rot+tx,tl=.08+ty,c=Math.cos(rr),s=Math.sin(rr),ct=Math.cos(tl),st=Math.sin(tl),RF=Math.max(70,R*.5),RF2=RF*RF;
+  cx.clearRect(0,0,W,H);fs+=(cnt/(K*RW)-fs)*.06;nodes(vw,b1,b2,now);
+  for(let i=0;i<N;i++){let px,py,a,sz=SZ[i];
+    if(ST[i]===0||ST[i]===3){const x=X[i]*c-Z[i]*s,z0=X[i]*s+Z[i]*c,y2=Y[i]*ct-z0*st,z=Y[i]*st+z0*ct,k=1/(2.4-z*.4);
+      px=ccx+x*R*k*2.2;py=ccy+y2*R*k*2.2;a=B[i]*(.4+.6*(z+1)/2);
+      if(ST[i]===0&&!bk&&(lz||px<=EDGE)&&cnt<N){ST[i]=1;FX[i]=lz?px:EDGE;FY[i]=py;ND[i]=order[(cnt++/K)|0];
+        /* ida homogênea como a volta: sai tudo junto ao clicar, e o lado esquerdo da malha começa um pouquinho antes */
+        T0[i]=now+((ND[i]%C)/(C-1))*350+Math.random()*450;DU[i]=900+Math.random()*700}}
+    if(ST[i]===3){const e=Math.max(0,Math.min(1,(now-T0[i])/DU[i])),q=e<.5?2*e*e:1-(2-2*e)**2/2;px=FX[i]+(px-FX[i])*q;py=FY[i]+(py-FY[i])*q-Math.sin(e*3.1416)*30;a=.2*(1-q)+a*q;if(e>=1)ST[i]=0}else if(ST[i]>0){const n=ND[i],gx=NX[n],gy=NY[n],d=NDp[n],na=.24/Math.sqrt(d),ns=1.4/d;
+      if(ST[i]===1){const e=Math.max(0,Math.min(1,(now-T0[i])/DU[i])),q=e<.5?2*e*e:1-(2-2*e)**2/2,a0=B[i]*.7;
+          /* ida = a volta de trás pra frente: mesmo arco suave pra cima, mesma curva e mesmo tempo, só que da bola para a malha */
+          px=FX[i]+(gx-FX[i])*q;py=FY[i]+(gy-FY[i])*q-Math.sin(e*3.1416)*30;a=a0*(1-q)+na*q;sz=SZ[i]+(ns-SZ[i])*q;if(e>=1)ST[i]=2}
+      else{px=gx;py=gy;a=na;sz=ns}}
+    if(!reduce){const ddx=px-sx,ddy=py-sy,d2=ddx*ddx+ddy*ddy;if(d2<RF2&&d2>0){const d=Math.sqrt(d2),f=(1-d/RF)**2*RF*.45;px+=ddx/d*f;py+=ddy/d*f}}
+    if(a<=.01)continue;
+    cx.fillStyle=`rgba(${PC},${a})`;
+    const z2=dpr*sz;cx.fillRect(px*dpr-z2/2,py*dpr-z2/2,z2,z2)}
+  lz=0};
+const draw=now=>{if(!freeze){lastNow=now;frame(now)}requestAnimationFrame(draw)};
+requestAnimationFrame(draw);
+
+/* clicar na malha do rodapé volta ao menu da esfera: a esteira recua e as partículas voltam para a bola */
+const backBtn=document.getElementById('back');
+backBtn.addEventListener('click',()=>{if((!started&&!pg)||bk)return;if(pg){closePages();pg=null;menuEl.classList.remove('off')}started=false;go=0;bk=1;bo=off;btv=trav;bt0=performance.now();backBtn.hidden=true;
+  const now=performance.now();for(let i=0;i<N;i++)if(ST[i]===1||ST[i]===2){const n=ND[i];FX[i]=NX[n];FY[i]=NY[n];ST[i]=3;T0[i]=now+Math.random()*600;DU[i]=900+Math.random()*700;ND[i]=-1}
+  cnt=0});
+
+/* sons: todos sintetizados na hora (sem arquivos), curtos e baixinhos, no clima de interface de software.
+   o navegador só libera áudio depois do primeiro toque/clique da pessoa */
+let AC=null,MG=null;
+const ac=()=>{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C();MG=AC.createGain();MG.gain.value=.14;MG.connect(AC.destination)}if(AC.state==='suspended')AC.resume();return AC};
+const tone=(f1,f2,dur,vol,type='sine',dl=0)=>{const a=ac();if(!a)return;const t=a.currentTime+dl,o=a.createOscillator(),gn=a.createGain();o.type=type;o.frequency.setValueAtTime(f1,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(vol,t+.004);gn.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(gn);gn.connect(MG);o.start(t);o.stop(t+dur+.02)};
+const air=(f1,f2,dur,vol)=>{const a=ac();if(!a)return;const t=a.currentTime,len=Math.ceil(a.sampleRate*dur),buf=a.createBuffer(1,len,a.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
+  const src=a.createBufferSource(),bp=a.createBiquadFilter(),gn=a.createGain();src.buffer=buf;bp.type='bandpass';bp.Q.value=6;bp.frequency.setValueAtTime(f1,t);bp.frequency.exponentialRampToValueAtTime(f2,t+dur);
+  gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(vol,t+dur*.25);gn.gain.exponentialRampToValueAtTime(.0001,t+dur);src.connect(bp);bp.connect(gn);gn.connect(MG);src.start(t)};
+/* asmr das partículas: centenas de grãozinhos de ruído, cada um de poucos milissegundos, espalhados no estéreo,
+   como milhares de bolinhas se mexendo. A densidade sobe e desce junto com a animação, e o som atravessa da esquerda pra direita (ida) ou volta (volta) */
+let NB=null;
+const swarm=(dur,n,vol,dir,lo=2600,hi=9000)=>{const a=ac();if(!a)return;if(!NB){const l=Math.ceil(a.sampleRate*.05);NB=a.createBuffer(1,l,a.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<l;i++)d[i]=Math.random()*2-1}
+  const t0=a.currentTime+.02;
+  for(let k=0;k<n;k++){let u=0;for(let j=0;j<3;j++)u+=Math.random();u/=3;
+    const t=t0+u*dur,g=.003+Math.random()*.007,src=a.createBufferSource(),bp=a.createBiquadFilter(),gn=a.createGain();
+    src.buffer=NB;bp.type='bandpass';bp.Q.value=3+Math.random()*5;bp.frequency.value=lo*Math.pow(hi/lo,Math.random());
+    const env=Math.sin(Math.PI*u),v=vol*(.3+.7*Math.random())*(.25+.75*env);
+    gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(v,t+.001);gn.gain.exponentialRampToValueAtTime(.0001,t+g);
+    src.connect(bp);bp.connect(gn);
+    if(a.createStereoPanner){const p=a.createStereoPanner();p.pan.value=Math.max(-1,Math.min(1,(dir?(u*2-1)*dir*.8:0)+(Math.random()-.5)*.9));gn.connect(p);p.connect(MG)}else gn.connect(MG);
+    src.start(t,Math.random()*.04,g+.005)}};
+/* sons no clima da sonoplastia de alien: earth ("polished broken", eletrônica analógica, digital com um fundo musical que se espalha no ar):
+   - ping de vidro por FM (senoide modulada por outra numa razão inarmônica, que perde o brilho rápido)
+   - chilrear de dados em degraus, como um speak & spell, bem curto
+   - servo: um motorzinho filtrado que sobe ou desce de tom
+   tudo passa por um eco curto e escuro, e fica baixinho */
+let FXIN=null;
+const fxin=a=>{if(FXIN)return FXIN;FXIN=a.createGain();FXIN.connect(MG);const d=a.createDelay(1),fb=a.createGain(),lp=a.createBiquadFilter(),w=a.createGain();
+  d.delayTime.value=.19;fb.gain.value=.32;lp.type='lowpass';lp.frequency.value=2000;w.gain.value=.35;FXIN.connect(d);d.connect(lp);lp.connect(fb);fb.connect(d);lp.connect(w);w.connect(MG);return FXIN};
+const env=(a,gn,t,vol,dur,at=.005)=>{gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(vol,t+at);gn.gain.exponentialRampToValueAtTime(.0001,t+dur)};
+const fm=(fc,ratio,idx,dur,vol,dl=0)=>{const a=ac();if(!a)return;const t=a.currentTime+dl,c=a.createOscillator(),m=a.createOscillator(),mg=a.createGain(),gn=a.createGain();
+  c.frequency.value=fc;m.frequency.value=fc*ratio;mg.gain.setValueAtTime(fc*idx,t);mg.gain.exponentialRampToValueAtTime(fc*.01,t+dur*.6);
+  m.connect(mg);mg.connect(c.frequency);c.connect(gn);env(a,gn,t,vol,dur);gn.connect(fxin(a));c.start(t);m.start(t);c.stop(t+dur+.05);m.stop(t+dur+.05)};
+const chirp=(notes,step,vol,dl=0)=>{const a=ac();if(!a)return;const t=a.currentTime+dl,o=a.createOscillator(),lp=a.createBiquadFilter(),gn=a.createGain();
+  o.type='square';lp.type='lowpass';lp.frequency.value=1700;notes.forEach((f,k)=>o.frequency.setValueAtTime(f,t+k*step));
+  const dur=notes.length*step;gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(vol,t+.003);gn.gain.setValueAtTime(vol,t+dur-.008);gn.gain.linearRampToValueAtTime(0,t+dur);
+  o.connect(lp);lp.connect(gn);gn.connect(fxin(a));o.start(t);o.stop(t+dur+.02)};
+const servo=(f1,f2,dur,vol,dl=0)=>{const a=ac();if(!a)return;const t=a.currentTime+dl,o=a.createOscillator(),bp=a.createBiquadFilter(),gn=a.createGain(),lfo=a.createOscillator(),ld=a.createGain();
+  o.type='sawtooth';o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur);bp.type='bandpass';bp.Q.value=5;bp.frequency.setValueAtTime(f1*4,t);bp.frequency.exponentialRampToValueAtTime(f2*4,t+dur);
+  lfo.frequency.value=11;ld.gain.value=f1*.04;lfo.connect(ld);ld.connect(o.frequency);o.connect(bp);bp.connect(gn);env(a,gn,t,vol,dur,.04);gn.connect(fxin(a));
+  o.start(t);lfo.start(t);o.stop(t+dur+.05);lfo.stop(t+dur+.05)};
+/* clique fechado, seco, sem eco: um estalinho de ruído bem curto e, no clique de verdade, um toque grave por baixo */
+let CB=null;
+const click=(f,dur,vol,low=0,dl=0)=>{const a=ac();if(!a)return;const t=a.currentTime+dl;
+  if(!CB){const l=Math.ceil(a.sampleRate*.04);CB=a.createBuffer(1,l,a.sampleRate);const d=CB.getChannelData(0);for(let i=0;i<l;i++)d[i]=Math.random()*2-1}
+  const src=a.createBufferSource(),bp=a.createBiquadFilter(),gn=a.createGain();src.buffer=CB;bp.type='bandpass';bp.Q.value=1.6;bp.frequency.value=f;
+  gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(vol,t+.0006);gn.gain.exponentialRampToValueAtTime(.0001,t+dur);src.connect(bp);bp.connect(gn);gn.connect(MG);src.start(t,0,dur+.01);
+  if(low){const o=a.createOscillator(),g2=a.createGain();o.frequency.setValueAtTime(low*2.2,t);o.frequency.exponentialRampToValueAtTime(low,t+.04);
+    g2.gain.setValueAtTime(0,t);g2.gain.linearRampToValueAtTime(vol*.9,t+.002);g2.gain.exponentialRampToValueAtTime(.0001,t+.07);o.connect(g2);g2.connect(MG);o.start(t);o.stop(t+.09)}};
+const SND={
+  hover:()=>click(4200,.012,.12),
+  tick:()=>click(1600,.022,.32,150),
+  open:()=>{click(900,.03,.42,110);swarm(2,420,.5,1)},
+  back:()=>{click(700,.03,.42,90);swarm(2,420,.5,-1)},
+  mode:()=>{click(1200,.025,.36,130);swarm(1,160,.35,0,3500,10000)},
+  send:()=>{click(900,.03,.42,110);click(3000,.012,.12,0,.07)},
+  focus:()=>click(3800,.01,.08)};
+addEventListener('pointerdown',ac,{capture:true,passive:true});
+let lastHov=null;
+track.addEventListener('pointerover',e=>{const a=e.target.closest('#menu a');if(e.pointerType==='mouse'&&a&&a!==lastHov&&!menuEl.classList.contains('off'))SND.hover();lastHov=a});
+/* em captura: toca antes de o clique mudar o estado da página */
+document.addEventListener('click',e=>{const el=e.target;
+  if(el.closest('#menu a')){if(!started&&!bk&&!pg)SND.open();return}
+  if(el.closest('#back')){if((started||pg)&&!bk)SND.back();return}
+  if(el.closest('#mode')){SND.mode();return}
+  if(el.closest('.car-b,.feat-l a,.feat-l .fr')){SND.tick();return}},true);
+document.getElementById('cform').addEventListener('submit',e=>{if(e.target.checkValidity())SND.send();else SND.tick()},true);
+document.getElementById('cform').addEventListener('focusin',()=>SND.focus());
+
+/* bazaar impressa: clicar na linha abre a revista; a capa vira e mostra a página com a foto. Clicar de novo ou esc fecha */
+const bz=document.getElementById('bz');let bzT=0;
+const bzShut=()=>{if(bz.hidden)return;bz.classList.remove('open');clearTimeout(bzT);bzT=setTimeout(()=>{bz.hidden=true},reduce?0:1650);SND.tick()};
+document.getElementById('bz-open').addEventListener('click',()=>{clearTimeout(bzT);bz.hidden=false;void bz.offsetWidth;setTimeout(()=>{bz.classList.add('open')},reduce?0:350)});
+bz.addEventListener('click',bzShut);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!bz.hidden){e.stopImmediatePropagation();bzShut()}},true);
+
+/* featured em movimento: cada matéria anda em diagonal e bate nas bordas como a logo de dvd;
+   quando chega perto de outra, a direção se desvia de leve (sem mudar a velocidade), então no geral elas ficam espalhadas e só às vezes se cruzam.
+   o mouse em cima segura a matéria parada pra clicar */
+const fl=document.getElementById('fl'),pFeat=document.getElementById('p-feat'),FI=[...fl.querySelectorAll('li')];
+const FB=FI.map(li=>({x:0,y:0,vx:0,vy:0,w:0,h:0,hov:false,ly:li.classList.contains('vg')?3:li.classList.contains('zy')?2:li.classList.contains('of')?0:1}));let flInit=false,flLast=0;
+FI.forEach((li,i)=>{li.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')FB[i].hov=true});li.addEventListener('pointerleave',()=>{FB[i].hov=false})});
+const flBox=()=>{const m=matchMedia('(max-width:600px)').matches;return{l:m?12:22,t:m?40:44,r:innerWidth-(m?12:22),b:innerHeight-150}};
+/* a tela é dividida numa grade com um espaço pra cada matéria (a última linha fica centralizada);
+   cada uma passeia devagar em curvas dentro do seu espaço e um pouco além dele, então a tela fica toda ocupada,
+   sem buracos, e só de vez em quando uma passa rapidinho por baixo da vizinha. Entrando mais matérias, a grade se refaz sozinha */
+const flSetup=()=>{const B=flBox(),n=FI.length,W=B.r-B.l,H=B.b-B.t,cols=Math.max(1,Math.round(Math.sqrt(n*W/H))),rows=Math.ceil(n/cols),ch=H/rows;
+  /* a vogue cai num espaço sorteado como as outras e se mexe como elas; continua sempre por cima e nada encosta nela.
+     a ordem é sorteada uma vez só por visita; mudando o tamanho da janela, as matérias só se reacomodam, sem trocar de lugar */
+  if(!window.flOrd||flOrd.length!==n)window.flOrd=FI.map((_,i)=>i).sort(()=>Math.random()-.5);
+  /* a vogue fica sempre no penúltimo espaço da linha de baixo, com uma matéria à direita dela fechando a linha */
+  const vi=FB.findIndex(o=>o.ly===3),order=flOrd.filter(i=>i!==vi);if(vi>=0)order.splice(order.length-1,0,vi);
+  order.forEach((i,k)=>{const o=FB[i],r=(k/cols)|0,inRow=r===rows-1?n-r*cols:cols,c=k-r*cols,cw=W/inRow;
+    o.cx=B.l+(c+.5)*cw;o.cy=B.t+(r+.5)*ch;o.cw=cw;o.ch=ch;
+    o.px=Math.random()*6.283;o.py=Math.random()*6.283;o.fx=.035+Math.random()*.03;o.fy=.03+Math.random()*.03;o.lt=Math.random()*40});flInit=true};
+const flLoop=t=>{requestAnimationFrame(flLoop);const dt=Math.min(50,t-(flLast||t))/1000;flLast=t;if(pFeat.hidden||freeze)return;if(!flInit)flSetup();
+  const B=flBox();
+  FB.forEach((o,i)=>{o.w=FI[i].offsetWidth;o.h=FI[i].offsetHeight;if(!o.hov&&!reduce)o.lt+=dt;
+    const ax=Math.max(0,(o.cw-o.w)/2)+o.cw*.03,ay=Math.max(0,(o.ch-o.h)/2)+o.ch*.03;
+    o.x=o.cx+ax*Math.sin(6.283*o.fx*o.lt+o.px)-o.w/2;o.y=o.cy+ay*Math.sin(6.283*o.fy*o.lt+o.py)-o.h/2;
+    o.x=Math.min(Math.max(o.x,B.l),B.r-o.w);o.y=Math.min(Math.max(o.y,B.t),B.b-o.h)});
+  /* a vogue nunca pode ser obstruída: nenhuma outra matéria entra no espaço dela, nem por um instante;
+     quem encostar é empurrada pra fora pelo lado mais curto */
+  /* só o logo da vogue é protegido: as outras podem passar por cima da foto dela, mas nunca encostam no logo */
+  const V0=FB.find(o=>o.ly===3);let V=null;
+  if(V0){const li=FI[FB.indexOf(V0)],lg=li.querySelector('img.lg');if(lg){const a=li.getBoundingClientRect(),b=lg.getBoundingClientRect();V={x:V0.x+(b.left-a.left),y:V0.y+(b.top-a.top),w:b.width,h:b.height,self:V0}}}
+  if(V){const g=8;FB.forEach(o=>{if(o===V.self)return;
+    const ox=Math.min(o.x+o.w,V.x+V.w+g)-Math.max(o.x,V.x-g),oy=Math.min(o.y+o.h,V.y+V.h+g)-Math.max(o.y,V.y-g);
+    if(ox<=0||oy<=0){o.vs=undefined;return}
+    const L=V.x-g-o.w,R=V.x+V.w+g,T=V.y-g-o.h,D=V.y+V.h+g;
+    /* sai sempre pelo mesmo lado por onde encostou (e continua nele enquanto estiver encostada), pra nunca pular de um lado pro outro */
+    const all=[[L,o.y],[R,o.y],[o.x,T],[o.x,D]],ok=p=>p[0]>=B.l&&p[0]+o.w<=B.r&&p[1]>=B.t&&p[1]+o.h<=B.b;
+    if(o.vs===undefined||!ok(all[o.vs])){const dx=(o.x+o.w/2-(V.x+V.w/2))/(V.w+o.w),dy=(o.y+o.h/2-(V.y+V.h/2))/(V.h+o.h);
+      let sd=Math.abs(dx)>Math.abs(dy)?(dx<0?0:1):(dy<0?2:3);if(!ok(all[sd])){const c=[0,1,2,3].filter(k=>ok(all[k]));if(c.length)sd=c.sort((p,q)=>Math.hypot(all[p][0]-o.x,all[p][1]-o.y)-Math.hypot(all[q][0]-o.x,all[q][1]-o.y))[0]}
+      o.vs=sd}
+    o.x=all[o.vs][0];o.y=all[o.vs][1]})}
+  /* o que aparece na tela segue o ponto calculado sempre deslizando, nunca pulando:
+     se o ponto mudar de repente (a barra do navegador do celular aparecendo, a janela mudando, uma matéria desviando da vogue),
+     a matéria só vai até lá suave, com velocidade máxima */
+  FB.forEach((o,i)=>{if(o.sx===undefined){o.sx=o.x;o.sy=o.y}
+    const k=Math.min(1,dt*5),mx=(o.x-o.sx)*k,my=(o.y-o.sy)*k,m=Math.hypot(mx,my),cap=140*dt;
+    if(m>cap){o.sx+=mx/m*cap;o.sy+=my/m*cap}else{o.sx+=mx;o.sy+=my}
+    FI[i].style.transform=`translate(${o.sx}px,${o.sy}px)`});
+  return;
+  const sp=0;
+  /* mede de novo a cada quadro: as fotos podem terminar de carregar depois que a página abriu */
+  FB.forEach((o,i)=>{o.w=FI[i].offsetWidth;o.h=FI[i].offsetHeight});
+  /* distância que cada uma quer manter das outras: o tamanho da tela dividido pelo número de matérias, pra elas se espalharem pela tela toda */
+  const SPC=Math.sqrt((B.r-B.l)*(B.b-B.t)/FB.length)*1.15;
+  for(let i=0;i<FB.length;i++){const o=FB[i],x1=o.x+o.w/2,y1=o.y+o.h/2;let fx=0,fy=0;
+    for(let j=0;j<FB.length;j++){if(j===i)continue;const p=FB[j],dx=x1-(p.x+p.w/2),dy=y1-(p.y+p.h/2),R=Math.max(SPC,(o.w+p.w)/2+(o.h+p.h)/2+70),d=Math.hypot(dx,dy)||1;if(d<R){const k=1-d/R;fx+=dx/d*k;fy+=dy/d*k}}
+    o.ax=fx*7;o.ay=fy*7;
+    if(!o.hov){o.x+=o.vx*sp*dt;o.y+=o.vy*sp*dt}
+    if(o.x<B.l){o.x=B.l;o.vx=Math.abs(o.vx)}if(o.x+o.w>B.r){o.x=B.r-o.w;o.vx=-Math.abs(o.vx)}
+    if(o.y<B.t){o.y=B.t;o.vy=Math.abs(o.vy)}if(o.y+o.h>B.b){o.y=B.b-o.h;o.vy=-Math.abs(o.vy)}
+    }
+  /* quando duas se sobrepõem, uma passa por baixo da outra, mas as duas viram de direção rápido pra se separar:
+     a sobreposição dura pouco e na maior parte do tempo dá pra ler todas as manchetes */
+  for(let i=0;i<FB.length;i++)for(let j=i+1;j<FB.length;j++){const a=FB[i],b=FB[j],
+    ox=Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x),oy=Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y);
+    if(ox<=0||oy<=0)continue;
+    const dx=(a.x+a.w/2)-(b.x+b.w/2),dy=(a.y+a.h/2)-(b.y+b.h/2),d=Math.hypot(dx,dy)||1;
+    a.ax+=dx/d*3.5;a.ay+=dy/d*3.5;b.ax-=dx/d*3.5;b.ay-=dy/d*3.5}
+  /* a direção gira aos poucos, em curva, até a direção que afasta das outras: sem trancos nem tremidas quando elas se encontram */
+  FB.forEach(o=>{const tx=o.vx+o.ax*.6,ty=o.vy+o.ay*.6;if(Math.hypot(tx,ty)<1e-3)return;
+    const cur=Math.atan2(o.vy,o.vx);let df=Math.atan2(ty,tx)-cur;df=Math.atan2(Math.sin(df),Math.cos(df));
+    const mt=1.4*dt,na=cur+Math.max(-mt,Math.min(mt,df));o.vx=Math.cos(na);o.vy=Math.sin(na)});
+  FB.forEach((o,i)=>{o.x=Math.min(Math.max(o.x,B.l),B.r-o.w);o.y=Math.min(Math.max(o.y,B.t),B.b-o.h);FI[i].style.transform=`translate(${o.x}px,${o.y}px)`})};
+requestAnimationFrame(flLoop);/* só refaz a grade quando a largura muda de verdade: no celular a altura muda o tempo todo com a barra do navegador */
+let flW=innerWidth,flH=innerHeight;addEventListener('resize',()=>{if(innerWidth!==flW||Math.abs(innerHeight-flH)>160){flW=innerWidth;flH=innerHeight;flInit=false}});
+
+/* timecode do rodapé */
+const tc=document.getElementById('tc'),t0=performance.now();
+setInterval(()=>{const f=Math.floor((performance.now()-t0)/1000*24),z=n=>String(n).padStart(2,'0');
+  tc.textContent=`${z(Math.floor(f/86400))}:${z(Math.floor(f/1440)%60)}:${z(Math.floor(f/24)%60)}:${z(f%24)}`},1000/24);
+}
+</script>
+</body>
+</html>
