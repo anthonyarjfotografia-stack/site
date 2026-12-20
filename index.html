@@ -148,7 +148,7 @@ body{font:11px/1.4 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.02em;h
 /* passando o mouse num trabalho: a imagem escurece e aparece o nome; na bershka o escuro cobre o bloco todo, vídeos e faixa */
 .hv{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;padding:16px;text-align:center;background:rgba(0,0,0,.52);color:#ededea;letter-spacing:.16em;line-height:1.7;opacity:0;transition:opacity .35s;pointer-events:none}
 @font-face{font-family:'IBM Plex Sans';src:url(fonts/ibm-plex-sans-400.woff2) format('woff2');font-weight:400;font-display:swap}
-.hv{flex-direction:column;gap:12px;font-family:'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.06em;font-size:13px}.hv .hl{height:16px;width:auto;max-width:60%;filter:brightness(0) invert(1)}.hv .hs{font-size:.85em;opacity:.7}
+.hv{flex-direction:column;gap:12px;font-family:'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.06em;font-size:13px}.hv .ht{font-size:12px;letter-spacing:.08em}.hv .hc{font-size:10px;letter-spacing:.06em;line-height:1.75;opacity:.72}
 @media(hover:hover){.wk:hover .hv{opacity:1}}
 @media(hover:none){.hv{display:none}}
 .tile{height:min(62vh,640px);flex:none;position:relative;cursor:crosshair}
@@ -247,27 +247,27 @@ fashion, beauty, portraiture and conceptual imagery.</span></pre></div>
 <script>
 {
 const works=[
-  {name:'echo for fort magazine',who:'echo',lg:'fort',imgs:['semnome-0673']},
-  {bk:1,name:'content creation for bershka',who:'content creation',lg:'bershka'},
-  {name:'zaynara for elle brasil',who:'zaynara',lg:'elle',imgs:['semnome-e82c']},
-  {name:'vivi orth for harper’s bazaar ecuador',who:'vivi orth',lg:'bazaar',sub:'ecuador',vid:'mv-vivi'},
-  {name:'echo for fort magazine',who:'echo',lg:'fort',imgs:['semnome-0209']},
-  {name:'maria for harper’s bazaar ecuador',who:'maria',lg:'bazaar',sub:'ecuador',vid:'mv-210f'},
-  {name:'gabriela medeiros for glamour brasil',who:'gabriela medeiros',lg:'glamour',imgs:['glamour-3118']},
-  {name:'forca + tz da coronel',who:'+ tz da coronel',lg:'forca',lgFirst:1,imgs:['forca-12']},
-  {name:'theresa fonseca for yves saint laurent beauty',who:'theresa fonseca',sub:'yves saint laurent beauty',vid:'mv-libre'},
-  {name:'ofe gallery',who:'ofe gallery',imgs:['ofe-09224','ofe-19']},
-  {name:'pamela for harper’s bazaar ecuador',who:'pamela',lg:'bazaar',sub:'ecuador',vid:'mv-dda'},
-  {name:'forca + tz da coronel',who:'+ tz da coronel',lg:'forca',lgFirst:1,imgs:['semnome-1259']},
-  {name:'harper’s bazaar ecuador',lg:'bazaar',sub:'ecuador',vid:'mv-0e1c'},
-  {name:'any gabrielly',who:'any gabrielly',imgs:['any-gabrielly']},
-  {name:'l’officiel baltic',lg:'lofficiel',sub:'baltic',vid:'mv-3ece',ar:'4/5'},
-  {name:'diarra',who:'diarra',imgs:['semnome-1200']},
-  {name:'elle baltic',lg:'elle',sub:'baltic',vid:'mv-elle-baltic'}
+  {name:'echo for fort magazine',cr:['ph @anthony_arj','beauty @willozill','art direction & set @roberthaugsto','light @c.bonsi','retouch @affbio','look @ofegallery','model @kkrislopes'],imgs:['semnome-0673']},
+  {bk:1,name:'content creation for bershka'},
+  {name:'zaynara for elle brasil',imgs:['semnome-e82c']},
+  {name:'vivi orth for harper’s bazaar ecuador',cr:['foto @jvamoura','direção criativa & styling @diego.aalvarenga','beleza @lariantonelli','set @eu.matheusdeluca','motion @anthony_arj'],vid:'mv-vivi'},
+  {name:'maria for harper’s bazaar ecuador',cr:['styling @diego.aalvarenga','foto @mateusaugustorubim','direção de arte @diego.aalvarenga & @nana.martns','beleza @lariantonelli','vídeo @anthony_arj','dop @joao_kirk'],vid:'mv-210f'},
+  {name:'gabriela medeiros for glamour brasil',cr:['foto @anthony_arj & @joao_kirk','styling @gabrielafabosa','beauty @vervska'],imgs:['glamour-3118']},
+  {name:'forca + tz da coronel',imgs:['forca-12']},
+  {name:'theresa fonseca for yves saint laurent beauty',vid:'mv-libre'},
+  {name:'ofeween for ofe gallery',imgs:['ofe-09224']},
+  {name:'pamela cunha for harper’s bazaar ecuador',cr:['direção de arte @diego.aalvarenga','foto @mateusaugustorubim','beleza @lariantonelli','set @juliachiaradia','vídeo @anthony_arj','dop @joao_kirk'],vid:'mv-dda'},
+  {name:'forca + tz da coronel',imgs:['semnome-1259']},
+  {name:'harper’s bazaar ecuador',vid:'mv-0e1c'},
+  {name:'any gabrielly',cr:['direção criativa any gabrielly & @tribo.creative','styling @marycampanati','beauty @jess.monge','fotos @anthony_arj'],imgs:['any-gabrielly']},
+  {name:'mariella sarto for l’officiel baltic',cr:['art direction diego alvarenga','photo thom foxx','makeup larissa antonelli','hair aline cristina','video anthony araujo'],vid:'mv-3ece',ar:'4/5'},
+  {name:'diarra',imgs:['semnome-1200']},
+  {name:'alina for elle baltic',cr:['art direction diego alvarenga','photo mateus augusto rubim','beauty larissa antonelli','set julia chiaradia','video anthony araujo','dop joão kirk'],vid:'mv-elle-baltic'},
+  {name:'echo for fort magazine',cr:['ph @anthony_arj','beauty @willozill','art direction & set @roberthaugsto','light @c.bonsi','retouch @affbio','look @ofegallery','model @kkrislopes'],imgs:['semnome-0209']}
 ];
 const src=n=>'img/'+n+'.jpg';
-/* hover: quem é o trabalho em texto e, embaixo, o logo da marca ou revista (branco, porque a imagem escurece) */
-const hvIn=w=>{const t=w.who?`<span>${esc(w.who)}</span>`:'',l=w.lg?`<img class="hl" src="img/logo-${w.lg}.png" alt="">`:'',u=w.sub?`<span class="hs">${esc(w.sub)}</span>`:'';return w.lgFirst?l+t:t+l+u};
+/* hover: nome do trabalho e, embaixo, os créditos em texto pequeno */
+const hvIn=w=>`<span class="ht">${esc(w.name)}</span>`+(w.cr?`<span class="hc">${w.cr.map(esc).join('<br>')}</span>`:'');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* durante a troca de cor tudo fica parado no lugar, pra imagem de antes e a de depois baterem certinho */
