@@ -199,16 +199,6 @@ button,a{touch-action:manipulation}
 <div class="hud br" id="tc">00:00:00:00</div>
 
 <button id="back" aria-label="voltar ao menu" hidden></button>
-<section class="page" id="p-loja" hidden><div class="shop">
-<div class="shop-h"><span>prints</span></div>
-<div class="shop-g">
-<div class="prod"><div class="prod-i"><img src="img/shop-1.jpg" alt="rochas na praia"></div></div>
-<div class="prod"><div class="prod-i"><img src="img/shop-2.jpg" alt="rocha contra o céu"></div></div>
-<div class="prod"><div class="prod-i"><img src="img/shop-3.jpg" alt="capim"></div></div>
-<div class="prod"><div class="prod-i dp"><div><img src="img/shop-4.jpg" alt="paredões, díptico"><img src="img/shop-5.jpg" alt=""></div></div></div>
-<div class="prod"><div class="prod-i"><img src="img/shop-6.jpg" alt="floresta"></div></div>
-<div class="prod"><a class="prod-i buy" href="mailto:contato@anthonyaraujo.com?subject=print"><span>support my work</span><span>buy a print →</span></a></div>
-</div></div></section>
 <section class="page" id="p-feat" hidden><div class="fl" id="fl"><ol class="feat-l">
 <li><a href="https://revistahibrida.com.br/revista/edicao-11-bandeiras/gabriel-santana-perfil/" target="_blank" rel="noopener"><img src="img/feat-hibrida-gabriel.jpg" width="493" height="740" alt="gabriel santana na revista híbrida"><img class="lg" src="img/logo-hibrida.png" alt="revista híbrida"></a></li>
 <li class="hz"><a href="https://www.fortmagazine.com/echo/" target="_blank" rel="noopener"><img class="hd" src="img/hd-fort.png" width="200" height="64" alt="echo" style="width:26%"><img src="img/feat-fort.jpg" width="839" height="560" alt="echo na fort magazine"><img class="lg" src="img/logo-fort.png" alt="fort magazine"></a></li>
@@ -277,7 +267,7 @@ const BKG=3;
 const bkRow='<div class="bkbox"><div class="bkside"><span><img src="img/logo-bershka.png" alt="bershka"></span></div><canvas aria-label="bershka"></canvas></div>';
 const tiles=works.map(w=>'<div class="wk">'+(w.bk?bkRow:w.vid?`<div class="tile mv" tabindex="0"><video src="img/${w.vid}.mp4" poster="img/${w.vid}.jpg" style="aspect-ratio:${w.ar||'9/16'}" muted loop playsinline preload="none" aria-label="${esc(w.name)}"></video></div>`:w.imgs.map(n=>`<div class="tile" tabindex="0"><img src="${src(n)}" alt="${esc(w.name)}"></div>`).join(''))+'</div>').join('');
 const track=document.getElementById('track'),strip=document.getElementById('strip');
-track.innerHTML='<div id="lead"><nav id="menu" aria-label="menu"><a href="#work" id="go">portfólio</a><a href="#sobre" data-page="p-sobre">sobre mim</a><a href="#featured" data-page="p-feat">featured</a><a href="#contato" data-page="p-contato">contato</a><a href="#prints" data-page="p-loja">prints</a></nav></div>'+tiles+tiles;
+track.innerHTML='<div id="lead"><nav id="menu" aria-label="menu"><a href="#work" id="go">portfólio</a><a href="#sobre" data-page="p-sobre">sobre mim</a><a href="#featured" data-page="p-feat">featured</a><a href="#contato" data-page="p-contato">contato</a></nav></div>'+tiles+tiles;
 const lead=document.getElementById('lead');
 /* bershka: as 8 miniaturas vêm de um vídeo só (uma grade 4x2 já montada), desenhado num canvas.
    assim o celular decodifica um vídeo em vez de oito; cada leva dura 7 s e passa pra próxima sem piscar */
