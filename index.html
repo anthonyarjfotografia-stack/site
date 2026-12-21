@@ -157,6 +157,7 @@ body{font:11px/1.4 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.02em;h
 .hv{flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;gap:7px;padding:14px;text-transform:uppercase;font-size:9px;letter-spacing:.1em;line-height:1.55}
 .hv::before,.hv::after{content:'';position:absolute;top:8px;width:7px;height:7px;border-top:1px solid rgba(237,237,234,.6)}.hv::before{left:8px;border-left:1px solid rgba(237,237,234,.6)}.hv::after{right:8px;border-right:1px solid rgba(237,237,234,.6)}
 .hv .ht{font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:9.5px;letter-spacing:.14em}
+.hv .ht{position:relative}.hv .ht.scr{color:transparent}.hv .ht.scr::after{content:attr(data-x);position:absolute;inset:0;color:#ededea;overflow:hidden}
 .hv .hr{display:block;width:22px;height:1px;background:rgba(237,237,234,.55)}
 .hv .hc{display:flex;flex-direction:column;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:7.5px;letter-spacing:.08em;line-height:1.7}
 .hv .hc b{font-weight:400;opacity:.5}.hv .hc em{font-style:normal}
@@ -288,8 +289,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 
 /* hover: cada texto da ficha nasce embaralhado e se resolve da esquerda pra direita, rápido */
 const SCR='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/_@#';
-const scr=el=>{if(reduce)return;const f=el.dataset.f||(el.dataset.f=el.textContent),n=f.length,t0=performance.now(),D=Math.min(420,160+n*9);cancelAnimationFrame(el._r);
-  const st=t=>{const k=Math.min(1,(t-t0)/D),c=Math.floor(k*n);let o=f.slice(0,c);for(let i=c;i<n;i++)o+=f[i]===' '?' ':SCR[(Math.random()*SCR.length)|0];el.textContent=o;if(k<1)el._r=requestAnimationFrame(st);else el.textContent=f};el._r=requestAnimationFrame(st)};
+/* o título usa fonte proporcional: embaralhar ali mudava a largura das letras e a quebra de linha, e a ficha pulava (títulos longos em vídeo estreito). Por isso o título embaralha numa camada por cima, sem mexer no texto de verdade */
+const scr=el=>{if(reduce)return;const ov=el.classList.contains('ht'),f=el.dataset.f||(el.dataset.f=el.textContent),n=f.length,t0=performance.now(),D=Math.min(420,160+n*9);cancelAnimationFrame(el._r);
+  const st=t=>{const k=Math.min(1,(t-t0)/D),c=Math.floor(k*n);let o=f.slice(0,c);for(let i=c;i<n;i++)o+=f[i]===' '?' ':SCR[(Math.random()*SCR.length)|0];if(ov){el.dataset.x=o;if(k<1)el._r=requestAnimationFrame(st);else el.classList.remove('scr')}else{el.textContent=o;if(k<1)el._r=requestAnimationFrame(st);else el.textContent=f}};if(ov){el.dataset.x=f;el.classList.add('scr')}el._r=requestAnimationFrame(st)};
 document.addEventListener('mouseover',e=>{const w=e.target.closest&&e.target.closest('.wk');if(!w||w.contains(e.relatedTarget))return;w.querySelectorAll('.hv [data-s]').forEach(scr)});
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* durante a troca de cor tudo fica parado no lugar, pra imagem de antes e a de depois baterem certinho */
