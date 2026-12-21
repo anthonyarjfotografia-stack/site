@@ -3,10 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>anthony araújo — site v1</title>
-<meta name="claude:search" content="Primeira versão do site de portfólio de um fotógrafo e filmmaker de moda: fundo preto e uma esteira de fotos que anda sem parar da direita para a esquerda. Uma esfera de partículas abre a esteira, reage ao cursor e, ao bater na borda esquerda, se reorganiza numa malha de pontos em perspectiva ao longo do rodapé, que ondula de leve. Detalhes em estilo de interface de software, linhas finas e texto monoespaçado.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet">
+<title>anthony araújo — foto / filme</title>
+<meta name="description" content="anthony araújo, fotógrafo e filmmaker de moda e beleza em são paulo.">
+<meta property="og:title" content="anthony araújo — foto / filme">
+<meta property="og:description" content="fotógrafo e filmmaker de moda e beleza em são paulo.">
+<meta property="og:image" content="https://anthonyaraujo.com/img/semnome-0673.jpg">
+<meta property="og:url" content="https://anthonyaraujo.com/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"IBM Plex Mono";font-weight:300;font-display:swap;src:url(fonts/ibm-plex-mono-300.woff2) format("woff2")}@font-face{font-family:"IBM Plex Mono";font-weight:400;font-display:swap;src:url(fonts/ibm-plex-mono-400.woff2) format("woff2")}</style>
 <style>
 /* teste de cores invertidas; a versão escura era: color-scheme:dark;--bg:#050505;--ink:#ededea;--dim:rgba(237,237,234,.42);--line:rgba(237,237,234,.22) e partículas 255,255,255 */
 :root{color-scheme:light;--bg:#fafaf7;--ink:#121212;--dim:rgba(18,18,18,.5);--line:rgba(18,18,18,.22)}
@@ -148,7 +154,12 @@ body{font:11px/1.4 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.02em;h
 /* passando o mouse num trabalho: a imagem escurece e aparece o nome; na bershka o escuro cobre o bloco todo, vídeos e faixa */
 .hv{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;padding:16px;text-align:center;background:rgba(0,0,0,.52);color:#ededea;letter-spacing:.16em;line-height:1.7;opacity:0;transition:opacity .35s;pointer-events:none}
 @font-face{font-family:'IBM Plex Sans';src:url(fonts/ibm-plex-sans-400.woff2) format('woff2');font-weight:400;font-display:swap}
-.hv{flex-direction:column;gap:12px;font-family:'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.06em;font-size:13px}.hv .ht{font-size:12px;letter-spacing:.08em}.hv .hc{font-size:10px;letter-spacing:.06em;line-height:1.75;opacity:.72}
+.hv{flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;gap:7px;padding:14px;text-transform:uppercase;font-size:9px;letter-spacing:.1em;line-height:1.55}
+.hv::before,.hv::after{content:'';position:absolute;top:8px;width:7px;height:7px;border-top:1px solid rgba(237,237,234,.6)}.hv::before{left:8px;border-left:1px solid rgba(237,237,234,.6)}.hv::after{right:8px;border-right:1px solid rgba(237,237,234,.6)}
+.hv .ht{font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:9.5px;letter-spacing:.14em}
+.hv .hr{display:block;width:22px;height:1px;background:rgba(237,237,234,.55)}
+.hv .hc{display:flex;flex-direction:column;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:7.5px;letter-spacing:.08em;line-height:1.7}
+.hv .hc b{font-weight:400;opacity:.5}.hv .hc em{font-style:normal}
 @media(hover:hover){.wk:hover .hv{opacity:1}}
 @media(hover:none){.hv{display:none}}
 .tile{height:min(62vh,640px);flex:none;position:relative;cursor:crosshair}
@@ -247,28 +258,34 @@ fashion, beauty, portraiture and conceptual imagery.</span></pre></div>
 <script>
 {
 const works=[
-  {name:'echo for fort magazine',cr:['ph @anthony_arj','beauty @willozill','art direction & set @roberthaugsto','light @c.bonsi','retouch @affbio','look @ofegallery','model @kkrislopes'],imgs:['semnome-0673']},
+  {name:'echo for fort magazine',cr:['ph|@anthony_arj','beauty|@willozill','art direction & set|@roberthaugsto','light|@c.bonsi','retouch|@affbio','look|@ofegallery','model|@kkrislopes'],imgs:['semnome-0673']},
   {bk:1,name:'content creation for bershka'},
-  {name:'zaynara for elle brasil',cr:['ph @anthony_arj','mua @viniciusvilasboas_','stylist @fazziolijohn','piracema de @mauricioduartebrand','acessórios @carlospenna.design','fibras de tucum @assaisgc @numiakura'],imgs:['semnome-e82c']},
-  {name:'vivi orth for harper’s bazaar ecuador',cr:['foto @jvamoura','direção criativa & styling @diego.aalvarenga','beleza @lariantonelli','set @eu.matheusdeluca','motion @anthony_arj'],vid:'mv-vivi'},
-  {name:'maria for harper’s bazaar ecuador',cr:['styling @diego.aalvarenga','foto @mateusaugustorubim','direção de arte @diego.aalvarenga & @nana.martns','beleza @lariantonelli','vídeo @anthony_arj','dop @joao_kirk','modelo @iammariaaraujo (@bossamgt)'],vid:'mv-210f'},
-  {name:'gabriela medeiros for glamour brasil',cr:['foto @anthony_arj & @joao_kirk','styling @gabrielafabosa','beauty @vervska'],imgs:['glamour-3118']},
+  {name:'zaynara for elle brasil',cr:['ph|@anthony_arj','mua|@viniciusvilasboas_','stylist|@fazziolijohn','piracema|@mauricioduartebrand','acessórios|@carlospenna.design','fibras de tucum|@assaisgc @numiakura'],imgs:['semnome-e82c']},
+  {name:'vivi orth for harper’s bazaar ecuador',cr:['foto|@jvamoura','direção criativa & styling|@diego.aalvarenga','beleza|@lariantonelli','set|@eu.matheusdeluca','motion|@anthony_arj'],vid:'mv-vivi'},
+  {name:'maria for harper’s bazaar ecuador',cr:['styling|@diego.aalvarenga','foto|@mateusaugustorubim','direção de arte|@diego.aalvarenga & @nana.martns','beleza|@lariantonelli','vídeo|@anthony_arj','dop|@joao_kirk','modelo|@iammariaaraujo (@bossamgt)'],vid:'mv-210f'},
+  {name:'gabriela medeiros for glamour brasil',cr:['foto|@anthony_arj & @joao_kirk','styling|@gabrielafabosa','beauty|@vervska'],imgs:['glamour-3118']},
   {name:'forca + tz da coronel',imgs:['forca-12']},
-  {name:'theresa fonseca for yves saint laurent beauty',cr:['@theresafonseca for @yslbeauty','direção @thereza.helena','beleza @jonatangaio','assist @ninagleal'],vid:'mv-libre'},
-  {name:'ofeween24 for ofe gallery',cr:['direção de arte & fotografia @anthony_arj','direção criativa @phebellentani & @ofeliabrosco','styling @guissartori','beauty @viniciusvilasboas_ & @byraphaelacruz','modelos @ihmina @gabieadie @anecoblangata','@rafafonseca @_elialee_','assistente de fotografia @eugenio.file'],imgs:['ofe-09224']},
-  {name:'pamela cunha for harper’s bazaar ecuador',cr:['direção de arte @diego.aalvarenga','foto @mateusaugustorubim','beleza @lariantonelli','set @juliachiaradia','vídeo @anthony_arj','dop @joao_kirk','modelo @pamela_cunha (@primemgmt)','estúdio @estudiobode'],vid:'mv-dda'},
+  {name:'theresa fonseca for yves saint laurent beauty',cr:['|@theresafonseca for @yslbeauty','direção|@thereza.helena','beleza|@jonatangaio','assist|@ninagleal'],vid:'mv-libre'},
+  {name:'ofeween24 for ofe gallery',cr:['direção de arte & foto|@anthony_arj','direção criativa|@phebellentani & @ofeliabrosco','styling|@guissartori','beauty|@viniciusvilasboas_ & @byraphaelacruz','modelos|@ihmina @gabieadie @anecoblangata','|@rafafonseca @_elialee_','assist. foto|@eugenio.file'],imgs:['ofe-09224']},
+  {name:'pamela cunha for harper’s bazaar ecuador',cr:['direção de arte|@diego.aalvarenga','foto|@mateusaugustorubim','beleza|@lariantonelli','set|@juliachiaradia','vídeo|@anthony_arj','dop|@joao_kirk','modelo|@pamela_cunha (@primemgmt)','estúdio|@estudiobode'],vid:'mv-dda'},
   {name:'forca + tz da coronel',imgs:['semnome-1259']},
   {name:'harper’s bazaar ecuador',vid:'mv-0e1c'},
-  {name:'any gabrielly',cr:['direção criativa any gabrielly & @tribo.creative','styling @marycampanati','beauty @jess.monge','fotos @anthony_arj'],imgs:['any-gabrielly']},
-  {name:'mariella sarto for l’officiel baltic',cr:['art direction diego alvarenga','photo thom foxx','makeup larissa antonelli','hair aline cristina','video anthony araujo'],vid:'mv-3ece',ar:'4/5'},
+  {name:'any gabrielly',cr:['direção criativa|any gabrielly & @tribo.creative','styling|@marycampanati','beauty|@jess.monge','fotos|@anthony_arj'],imgs:['any-gabrielly']},
+  {name:'mariella sarto for l’officiel baltic',cr:['art direction|diego alvarenga','photo|thom foxx','makeup|larissa antonelli','hair|aline cristina','video|anthony araujo'],vid:'mv-3ece',ar:'4/5'},
   {name:'diarra',imgs:['semnome-1200']},
-  {name:'alina for elle baltic',cr:['art direction diego alvarenga','photo mateus augusto rubim','beauty larissa antonelli','set julia chiaradia','video anthony araujo','dop joão kirk'],vid:'mv-elle-baltic'},
-  {name:'echo for fort magazine',cr:['ph @anthony_arj','beauty @willozill','art direction & set @roberthaugsto','light @c.bonsi','retouch @affbio','look @ofegallery','model @kkrislopes'],imgs:['semnome-0209']}
+  {name:'alina for elle baltic',cr:['art direction|diego alvarenga','photo|mateus augusto rubim','beauty|larissa antonelli','set|julia chiaradia','video|anthony araujo','dop|joão kirk'],vid:'mv-elle-baltic'},
+  {name:'echo for fort magazine',cr:['ph|@anthony_arj','beauty|@willozill','art direction & set|@roberthaugsto','light|@c.bonsi','retouch|@affbio','look|@ofegallery','model|@kkrislopes'],imgs:['semnome-0209']}
 ];
-const src=n=>'img/'+n+'.jpg';
-/* hover: nome do trabalho e, embaixo, os créditos em texto pequeno */
-const hvIn=w=>`<span class="ht">${esc(w.name)}</span>`+(w.cr?`<span class="hc">${w.cr.map(esc).join('<br>')}</span>`:'');
+const src=n=>'img/'+n+'.jpg';const DIM={"any-gabrielly":[1120,1400],"forca-12":[1120,1400],"glamour-3118":[1400,934],"ofe-09224":[1400,934],"semnome-0209":[1400,934],"semnome-0673":[1120,1400],"semnome-1200":[1120,1400],"semnome-1259":[950,1400],"semnome-e82c":[1120,1400]};const wh=n=>DIM[n]?` width="${DIM[n][0]}" height="${DIM[n][1]}"`:'';
+/* hover: ficha técnica no canto inferior esquerdo; rótulo / valor, tudo em maiúsculas; o texto se forma embaralhando ao passar o mouse */
+const hvIn=w=>`<span class="ht" data-s>${esc(w.name)}</span>`+(w.cr?`<i class="hr"></i><span class="hc">${w.cr.map(l=>{const[k,v]=l.split('|');return `<span>${k?`<b data-s>${esc(k)} /</b> `:''}<em data-s>${esc(v)}</em></span>`}).join('')}</span>`:'');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* hover: cada texto da ficha nasce embaralhado e se resolve da esquerda pra direita, rápido */
+const SCR='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/_@#';
+const scr=el=>{if(reduce)return;const f=el.dataset.f||(el.dataset.f=el.textContent),n=f.length,t0=performance.now(),D=Math.min(420,160+n*9);cancelAnimationFrame(el._r);
+  const st=t=>{const k=Math.min(1,(t-t0)/D),c=Math.floor(k*n);let o=f.slice(0,c);for(let i=c;i<n;i++)o+=f[i]===' '?' ':SCR[(Math.random()*SCR.length)|0];el.textContent=o;if(k<1)el._r=requestAnimationFrame(st);else el.textContent=f};el._r=requestAnimationFrame(st)};
+document.addEventListener('mouseover',e=>{const w=e.target.closest&&e.target.closest('.wk');if(!w||w.contains(e.relatedTarget))return;w.querySelectorAll('.hv [data-s]').forEach(scr)});
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* durante a troca de cor tudo fica parado no lugar, pra imagem de antes e a de depois baterem certinho */
 let freeze=false,cubeT=0,lastNow=0;
@@ -276,7 +293,7 @@ let freeze=false,cubeT=0,lastNow=0;
 /* uma esteira só: um espaço vazio do tamanho da tela (onde a esfera começa) e as fotos logo atrás */
 const BKG=3;
 const bkRow='<div class="bkbox"><div class="bkside"><span><img src="img/logo-bershka.png" alt="bershka"></span></div><canvas aria-label="bershka"></canvas></div>';
-const tiles=works.map(w=>'<div class="wk">'+(w.bk?bkRow:w.vid?`<div class="tile mv" tabindex="0"><video src="img/${w.vid}.mp4" poster="img/${w.vid}.jpg" style="aspect-ratio:${w.ar||'9/16'}" muted loop playsinline preload="none" aria-label="${esc(w.name)}"></video></div>`:w.imgs.map(n=>`<div class="tile" tabindex="0"><img src="${src(n)}" alt="${esc(w.name)}"></div>`).join(''))+`<div class="hv" aria-hidden="true">${hvIn(w)}</div></div>`).join('');
+const tiles=works.map(w=>'<div class="wk">'+(w.bk?bkRow:w.vid?`<div class="tile mv" tabindex="0"><video src="img/${w.vid}.mp4" poster="img/${w.vid}.jpg" style="aspect-ratio:${w.ar||'9/16'}" muted loop playsinline preload="none" aria-label="${esc(w.name)}"></video></div>`:w.imgs.map(n=>`<div class="tile" tabindex="0"><img src="${src(n)}"${wh(n)} alt="${esc(w.name)}"></div>`).join(''))+`<div class="hv" aria-hidden="true">${hvIn(w)}</div></div>`).join('');
 const track=document.getElementById('track'),strip=document.getElementById('strip');
 track.innerHTML='<div id="lead"><nav id="menu" aria-label="menu"><a href="#work" id="go"><span class="pt">portfólio</span><span class="en">portfolio</span></a><a href="#sobre" data-page="p-sobre"><span class="pt">sobre mim</span><span class="en">about</span></a><a href="#featured" data-page="p-feat">featured</a><a href="#contato" data-page="p-contato"><span class="pt">contato</span><span class="en">contact</span></a></nav></div>'+tiles+tiles;
 const lead=document.getElementById('lead');
