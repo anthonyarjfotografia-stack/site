@@ -163,7 +163,12 @@ body{font:11px/1.4 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.02em;h
 @media(hover:hover){.wk:hover .hv{opacity:1}}
 @media(hover:none){.hv{display:none}}
 .tile{height:min(62vh,640px);flex:none;position:relative;cursor:crosshair}
-#strip.tz,#strip.tz *{cursor:e-resize}
+#strip.tz,#strip.tz *{cursor:none}
+/* cursor da ponta direita: um pontinho que inverte a cor do que está embaixo e solta ondas finas, como som */
+#tzc{position:fixed;left:0;top:0;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:60;opacity:0;transition:opacity .2s}#tzc.on{opacity:1}
+#tzc i{position:absolute;inset:0;border:1px solid #fff;border-radius:50%;opacity:0;animation:tzw 1.5s cubic-bezier(.2,.6,.3,1) infinite}#tzc i:nth-child(2){animation-delay:.5s}#tzc i:nth-child(3){animation-delay:1s}
+@keyframes tzw{0%{transform:scale(1);opacity:.85}100%{transform:scale(4.5);opacity:0}}
+@media (prefers-reduced-motion:reduce){#tzc i{animation:none}}
 .tile img{height:100%;width:auto;display:block}
 .tile video{height:100%;width:auto;display:block;object-fit:cover;background:#000}
 /* bershka: oito miniaturas em duas fileiras (4 em cima, 4 embaixo) com a mesma altura das fotos: a de cima começa no topo da foto e a de baixo termina no pé.
@@ -346,7 +351,8 @@ track.querySelectorAll('img').forEach(i=>i.addEventListener('load',measure));
 const loop=t=>{const dt=Math.min(64,t-last)/1000;last=t;if(freeze){requestAnimationFrame(loop);return}
   if(!P)measure();
   
-  if(bk){const e=Math.min(1,(t-bt0)/2200),q=e<.5?4*e*e*e:1-(2-2*e)**3/2;off=bo*(1-q);trav=btv*(1-q);if(e>=1)bk=0}else if(go&&P){const e=Math.min(1,(t-gt)/2200),q=e<.5?4*e*e*e:1-(2-2*e)**3/2,v=g0+(S-g0)*q-trav;off-=v;trav+=v;if(e>=1)go=0}else if(started&&!paused&&P){if(tb){const e=(t-tb0)/2600;tbm=e>=1?(tb=0,1):1+22*Math.sin(Math.min(1,e)*3.1416)**1.4}else tbm=1;const v=spd()*tbm*dt;off-=v;trav+=v;if(off<=-(S+P+(vert?170:0)))off+=P}
+  if(bk){const e=Math.min(1,(t-bt0)/2200),q=e<.5?4*e*e*e:1-(2-2*e)**3/2;off=bo*(1-q);trav=btv*(1-q);if(e>=1)bk=0}else if(go&&P){const e=Math.min(1,(t-gt)/2200),q=e<.5?4*e*e*e:1-(2-2*e)**3/2,v=g0+(S-g0)*q-trav;off-=v;trav+=v;if(e>=1)go=0}else if(started&&!paused&&P){if(tb){/* o relógio do quadro pode vir um pouco antes do clique: e negativo dava seno negativo, a potência virava NaN e tudo travava */const e=Math.max(0,(t-tb0)/2600);tbm=e>=1?(tb=0,1):1+22*Math.max(0,Math.sin(e*3.1416))**1.4}else tbm=1;const v=spd()*tbm*dt;off-=v;trav+=v;if(off<=-(S+P+(vert?170:0)))off+=P}
+  if(!Number.isFinite(off)||!Number.isFinite(trav)){off=0;trav=0;tb=0;tbm=1}
   track.style.transform=vert?`translateY(${-off}px)`:`translateX(${off}px)`;
   requestAnimationFrame(loop)};
 requestAnimationFrame(loop);
@@ -355,8 +361,9 @@ track.addEventListener('pointerover',e=>{paused=e.pointerType==='mouse'&&!!e.tar
 document.getElementById('go').addEventListener('click',e=>{e.preventDefault();if(!started&&!bk){started=true;paused=false;document.getElementById('back').hidden=false;go=1;g0=trav;gt=performance.now();lz=1}});
 track.addEventListener('mouseleave',()=>{paused=false});
 /* turbo: no computador, clicar na ponta direita da esteira faz as fotos passarem bem rápido por uns segundos, e a malha de baixo corre junto */
-const hovM=matchMedia('(hover:hover)'),inTurbo=e=>started&&!pg&&!vert&&hovM.matches&&e.clientX>innerWidth*.86;
-strip.addEventListener('pointermove',e=>{strip.classList.toggle('tz',inTurbo(e))});strip.addEventListener('pointerleave',()=>strip.classList.remove('tz'));
+const hovM=matchMedia('(hover:hover)'),inTurbo=e=>started&&!pg&&!vert&&hovM.matches&&e.clientX>innerWidth*.94;
+const tzc=document.createElement('div');tzc.id='tzc';tzc.setAttribute('aria-hidden','true');tzc.innerHTML='<i></i><i></i><i></i>';document.body.appendChild(tzc);
+strip.addEventListener('pointermove',e=>{const on=e.pointerType==='mouse'&&inTurbo(e);strip.classList.toggle('tz',on);tzc.classList.toggle('on',on);if(on)tzc.style.transform=`translate(${e.clientX}px,${e.clientY}px)`});strip.addEventListener('pointerleave',()=>{strip.classList.remove('tz');tzc.classList.remove('on')});
 strip.addEventListener('click',e=>{if(!inTurbo(e)||tb)return;tb=1;tb0=performance.now();paused=false});
 /* loja e sobre mim: por enquanto só uma página vazia, com o caminho de volta ao menu */
 const pages=[...document.querySelectorAll('.page')];
@@ -469,7 +476,7 @@ const frame=now=>{
   if(mx>-1e3){sx+=(mx-sx)*.15;sy+=(my-sy)*.15;tx+=((mx/vw-.5)*.6-tx)*.05;ty+=((my/vh-.5)*.5-ty)*.05}else{sx=sy=-1e4;tx*=.95;ty*=.95}
   if(!reduce)rot+=.0035;
   const rr=rot+tx,tl=.08+ty,c=Math.cos(rr),s=Math.sin(rr),ct=Math.cos(tl),st=Math.sin(tl),RF=Math.max(70,R*.5),RF2=RF*RF;
-  cx.clearRect(0,0,W,H);fs+=(cnt/(K*RW)-fs)*.06;mT+=Math.min(64,now-mL)*(typeof tbm==='number'?tbm*.6+.4:1);mL=now;nodes(vw,b1,b2,mT);
+  cx.clearRect(0,0,W,H);fs+=(cnt/(K*RW)-fs)*.06;mT+=Math.min(64,now-mL)*(Number.isFinite(tbm)?tbm*.6+.4:1);if(!Number.isFinite(mT))mT=0;mL=now;nodes(vw,b1,b2,mT);
   for(let i=0;i<N;i++){let px,py,a,sz=SZ[i];
     if(ST[i]===0||ST[i]===3){const x=X[i]*c-Z[i]*s,z0=X[i]*s+Z[i]*c,y2=Y[i]*ct-z0*st,z=Y[i]*st+z0*ct,k=1/(2.4-z*.4);
       px=ccx+x*R*k*2.2;py=ccy+y2*R*k*2.2;a=B[i]*(.4+.6*(z+1)/2);
