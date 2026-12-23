@@ -387,7 +387,7 @@ document.getElementById('cform').addEventListener('submit',e=>{e.preventDefault(
 /* esfera de partículas: anda com a esteira, bate na borda esquerda
    e as partículas se reorganizam em duas faixas, em cima e embaixo, deixando o meio livre */
 const cv=document.getElementById('orb'),cx=cv.getContext('2d');
-const N=10000,EDGE=10;
+const N=10000,EDGE=10,QL=128,QX=new Float32Array(N),QY=new Float32Array(N),QS=new Float32Array(N),QB=new Uint8Array(N),QI=new Uint16Array(N),QC=new Uint32Array(QL+1),QO=new Uint32Array(QL+1);let qn=0;
 const g=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*v)};
 const X=new Float32Array(N),Y=new Float32Array(N),Z=new Float32Array(N),B=new Float32Array(N),SZ=new Float32Array(N),
   TX=new Float32Array(N),TY=new Float32Array(N),FX=new Float32Array(N),FY=new Float32Array(N),T0=new Float64Array(N),DU=new Float32Array(N),
@@ -492,9 +492,14 @@ const frame=now=>{
       else{px=gx;py=gy;a=na;sz=ns}}
     if(!reduce){const ddx=px-sx,ddy=py-sy,d2=ddx*ddx+ddy*ddy;if(d2<RF2&&d2>0){const d=Math.sqrt(d2),f=(1-d/RF)**2*RF*.45;px+=ddx/d*f;py+=ddy/d*f}}
     if(a<=.01)continue;
-    cx.fillStyle=`rgba(${PC},${a})`;
-    const z2=dpr*sz;cx.fillRect(px*dpr-z2/2,py*dpr-z2/2,z2,z2)}
-  lz=0};
+    /* guarda o ponto e o brilho dele; a pintura vem depois, em lotes do mesmo brilho */
+    const z2=dpr*sz;QX[qn]=px*dpr-z2/2;QY[qn]=py*dpr-z2/2;QS[qn]=z2;QB[qn]=a>=1?QL:Math.round(a*QL);qn++}
+  /* pinta por lotes: uma troca de cor por nível de brilho em vez de uma por ponto (mesma cor, então a ordem não muda nada) */
+  QC.fill(0);for(let j=0;j<qn;j++)QC[QB[j]]++;
+  for(let l=0,o=0;l<=QL;l++){QO[l]=o;o+=QC[l]}
+  for(let j=0;j<qn;j++)QI[QO[QB[j]]++]=j;
+  for(let l=1,j=0;l<=QL;l++){const e=QO[l];if(j<e){cx.fillStyle=`rgba(${PC},${l/QL})`;for(;j<e;j++){const k=QI[j];cx.fillRect(QX[k],QY[k],QS[k],QS[k])}}}
+  qn=0;lz=0};
 const draw=now=>{if(!freeze){lastNow=now;frame(now)}requestAnimationFrame(draw)};
 requestAnimationFrame(draw);
 
