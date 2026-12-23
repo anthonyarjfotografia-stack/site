@@ -134,6 +134,9 @@ body{font:11px/1.4 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.02em;h
 #cform input:focus,#cform textarea:focus{border-bottom-color:var(--ink)}
 #cform .send{position:static;transform:none;justify-self:start;color:var(--ink);border:1px solid var(--line);padding:8px 16px;margin-top:4px}
 #cform .send:hover,#cform .send:focus-visible{border-color:var(--ink)}
+#cform .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+#cform .crow{display:flex;align-items:center;gap:16px}#cst{color:var(--dim);letter-spacing:.14em}
+#cform .cdir{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:10px;padding-top:14px;border-top:1px solid var(--line);letter-spacing:.14em}#cform .cdir a{color:var(--dim);text-decoration:none}#cform .cdir a:hover,#cform .cdir a:focus-visible{color:var(--ink)}
 .hud{position:fixed;z-index:30;pointer-events:none;color:var(--dim)}
 .hud a{color:var(--ink);text-decoration:none;pointer-events:auto}
 .tl{top:18px;left:22px;color:var(--ink)}
@@ -162,7 +165,7 @@ body{font:11px/1.4 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.02em;h
 .hv .hc{display:flex;flex-direction:column;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:7.5px;letter-spacing:.08em;line-height:1.7}
 .hv .hc b{font-weight:400;opacity:.5}.hv .hc em{font-style:normal}
 @media(hover:hover){.wk:hover .hv{opacity:1}}
-@media(hover:none){.hv{display:none}}
+@media(hover:none){.wk.on .hv{opacity:1}}
 .tile{height:min(62vh,640px);flex:none;position:relative;cursor:crosshair}
 #strip.tz,#strip.tz *{cursor:none}
 /* cursor da ponta direita: um pontinho que inverte a cor do que está embaixo e solta ondas finas, como som */
@@ -245,14 +248,14 @@ button,a{touch-action:manipulation}
 <li class="vg"><a href="https://vogue.globo.com/moda/como-usar/noticia/2023/08/jorts-saiba-como-usar-a-peca-que-vai-dominar-o-verao-2024.ghtml" target="_blank" rel="noopener"><img class="hd" src="img/hd-vogue.png" width="640" height="78" alt="jorts: saiba como usar a peça que vai dominar o verão 2024"><img src="img/feat-vogue.jpg" width="448" height="560" alt="felipe fanaia na vogue brasil"><img class="lg" src="img/logo-vogue.png" alt="vogue brasil"></a></li>
 </ol></div></section>
 <div id="bz" hidden aria-label="harper's bazaar man impressa"><div class="bk"><img class="pg" src="img/bazaar-pagina.jpg" alt="página forca x tz da coronel, foto anthony araújo"><div class="cv"><img src="img/bazaar-capa.jpg" alt="capa harper's bazaar man brasil, abril e maio de 2025"><i class="bf"></i></div></div></div>
-<section class="page" id="p-contato" hidden><canvas id="cube" aria-hidden="true"></canvas><form id="cform" novalidate><label><span class="pt">nome</span><span class="en">name</span><input name="nome" autocomplete="name" required></label><label>e-mail<input name="email" type="email" autocomplete="email" required></label><label><span class="pt">mensagem</span><span class="en">message</span><textarea name="msg" rows="4" required></textarea></label><button type="submit" class="send"><span class="pt">enviar</span><span class="en">send</span></button></form></section>
+<section class="page" id="p-contato" hidden><canvas id="cube" aria-hidden="true"></canvas><form id="cform" novalidate><label><span class="pt">nome</span><span class="en">name</span><input name="nome" autocomplete="name" required></label><label>e-mail<input name="email" type="email" autocomplete="email" required></label><label><span class="pt">mensagem</span><span class="en">message</span><textarea name="msg" rows="4" required></textarea></label><input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="crow"><button type="submit" class="send"><span class="pt">enviar</span><span class="en">send</span></button><span id="cst" aria-live="polite"></span></div><div class="cdir"><a href="mailto:contato@anthonyaraujo.com">contato@anthonyaraujo.com</a><a href="https://www.instagram.com/anthony_arj/" target="_blank" rel="noopener">@anthony_arj</a></div></form></section>
 <section class="page" id="p-sobre" hidden><div class="sob">
-<div class="idc"><div class="idc-h"><span>ident / file</span><span id="idc-t">--:--:--</span></div>
+<div class="idc"><div class="idc-h"><span><span class="pt">ident / ficha</span><span class="en">ident / file</span></span><span id="idc-t">--:--:--</span></div>
 <div class="idc-b"><div class="ph" id="ph"><img src="img/retrato.jpg" alt="anthony araújo"></div>
-<pre class="code"><span class="k">name     ::</span> anthony araújo
-<span class="k">role     ::</span> <span class="pt">fotografia / filme / direção de conteúdo</span><span class="en">photography / film / content direction</span>
-<span class="k">base     ::</span> são paulo / worldwide
-<span class="k">field    ::</span> <span class="pt">moda, beleza, publicidade</span><span class="en">fashion, beauty, advertising</span></pre></div>
+<pre class="code"><span class="k"><span class="pt">nome     ::</span><span class="en">name     ::</span></span> anthony araújo
+<span class="k"><span class="pt">função   ::</span><span class="en">role     ::</span></span> <span class="pt">fotografia / filme / direção de conteúdo</span><span class="en">photography / film / content direction</span>
+<span class="k">base     ::</span> são paulo / <span class="pt">mundo todo</span><span class="en">worldwide</span>
+<span class="k"><span class="pt">área     ::</span><span class="en">field    ::</span></span> <span class="pt">moda, beleza, publicidade</span><span class="en">fashion, beauty, advertising</span></pre></div>
 <pre class="code idc-f"><span class="pt">anthony araújo faz fotografia, filme e direção de conteúdo, baseado em são paulo e trabalhando no mundo todo.
 atua na indústria da moda, beleza e publicidade.</span><span class="en">anthony araújo works in photography, film and content direction, based in são paulo, working worldwide.
 working across the fashion, beauty and advertising industries.</span></pre></div>
@@ -267,7 +270,7 @@ const works=[
   {name:'echo for fort magazine',cr:['ph|@anthony_arj','beauty|@willozill','art direction & set|@roberthaugsto','light|@c.bonsi','retouch|@affbio','look|@ofegallery','model|@kkrislopes'],imgs:['semnome-0673']},
   {bk:1,name:'content creation for bershka'},
   {name:'zaynara for elle brasil',cr:['ph|@anthony_arj','mua|@viniciusvilasboas_','stylist|@fazziolijohn','piracema|@mauricioduartebrand','acessórios|@carlospenna.design','fibras de tucum|@assaisgc @numiakura'],imgs:['semnome-e82c']},
-  {name:'vivi orth for harper’s bazaar ecuador',cr:['foto|@jvamoura','direção criativa & styling|@diego.aalvarenga','beleza|@lariantonelli','set|@eu.matheusdeluca','motion|@anthony_arj'],vid:'mv-vivi'},
+  {name:'vivi orth for harper’s bazaar ecuador',cr:['foto|@jvamoura','direção criativa & styling|@diego.aalvarenga','beleza|@lariantonelli','set|@eu.matheusdeluca','vídeo|@anthony_arj'],vid:'mv-vivi'},
   {name:'maria for harper’s bazaar ecuador',cr:['styling|@diego.aalvarenga','foto|@mateusaugustorubim','direção de arte|@diego.aalvarenga & @nana.martns','beleza|@lariantonelli','vídeo|@anthony_arj','dop|@joao_kirk','modelo|@iammariaaraujo (@bossamgt)'],vid:'mv-210f'},
   {name:'gabriela medeiros for glamour brasil',cr:['foto|@anthony_arj & @joao_kirk','styling|@gabrielafabosa','beauty|@vervska'],imgs:['glamour-3118']},
   {name:'forca + tz da coronel',imgs:['forca-12']},
@@ -283,7 +286,10 @@ const works=[
 ];
 const src=n=>'img/'+n+'.jpg';const DIM={"any-gabrielly":[1120,1400],"forca-12":[1120,1400],"glamour-3118":[1400,934],"ofe-09224":[1400,934],"semnome-0209":[1400,934],"semnome-0673":[1120,1400],"semnome-1200":[1120,1400],"semnome-1259":[950,1400],"semnome-e82c":[1120,1400]};const wh=n=>DIM[n]?` width="${DIM[n][0]}" height="${DIM[n][1]}"`:'';
 /* hover: ficha técnica no canto inferior esquerdo; rótulo / valor, tudo em maiúsculas; o texto se forma embaralhando ao passar o mouse */
-const hvIn=w=>`<span class="ht" data-s>${esc(w.name)}</span>`+(w.cr?`<i class="hr"></i><span class="hc">${w.cr.map(l=>{const[k,v]=l.split('|');return `<span>${k?`<b data-s>${esc(k)} /</b> `:''}<em data-s>${esc(v)}</em></span>`}).join('')}</span>`:'');
+/* rótulos dos créditos nos dois idiomas: a página mostra só o do idioma escolhido */
+const LB={'ph':['foto','photo'],'foto':['foto','photo'],'photo':['foto','photo'],'fotos':['fotos','photos'],'beauty':['beleza','beauty'],'beleza':['beleza','beauty'],'mua':['maquiagem','makeup'],'makeup':['maquiagem','makeup'],'hair':['cabelo','hair'],'stylist':['styling','styling'],'styling':['styling','styling'],'art direction & set':['direção de arte & set','art direction & set'],'light':['luz','light'],'retouch':['retoque','retouch'],'look':['look','look'],'model':['modelo','model'],'modelo':['modelo','model'],'modelos':['modelos','models'],'acessórios':['acessórios','accessories'],'fibras de tucum':['fibras de tucum','tucum fibers'],'direção criativa & styling':['direção criativa & styling','creative direction & styling'],'direção criativa':['direção criativa','creative direction'],'direção de arte':['direção de arte','art direction'],'art direction':['direção de arte','art direction'],'direção de arte & foto':['direção de arte & foto','art direction & photo'],'direção':['direção','direction'],'set':['set','set'],'motion':['motion','motion'],'vídeo':['vídeo','video'],'video':['vídeo','video'],'dop':['dop','dop'],'assist':['assist.','assist.'],'assist. foto':['assist. foto','photo assist.'],'estúdio':['estúdio','studio'],'piracema':['piracema','piracema']};
+const lbl=k=>{const t=LB[k.toLowerCase()]||[k,k];return `<b class="pt" data-s>${esc(t[0])} /</b><b class="en" data-s>${esc(t[1])} /</b> `};
+const hvIn=w=>`<span class="ht" data-s>${esc(w.name)}</span>`+(w.cr?`<i class="hr"></i><span class="hc">${w.cr.map(l=>{const[k,v]=l.split('|');return `<span>${k?lbl(k):''}<em data-s>${esc(v)}</em></span>`}).join('')}</span>`:'');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* hover: cada texto da ficha nasce embaralhado e se resolve da esquerda pra direita, rápido */
@@ -301,6 +307,9 @@ const BKG=3;
 const bkRow='<div class="bkbox"><div class="bkside"><span><img src="img/logo-bershka.png" alt="bershka"></span></div><canvas aria-label="bershka"></canvas></div>';
 const tiles=works.map(w=>'<div class="wk">'+(w.bk?bkRow:w.vid?`<div class="tile mv" tabindex="0"><video src="img/${w.vid}.mp4" poster="img/${w.vid}.jpg" style="aspect-ratio:${w.ar||'9/16'}" muted loop playsinline preload="none" aria-label="${esc(w.name)}"></video></div>`:w.imgs.map(n=>`<div class="tile" tabindex="0"><img src="${src(n)}"${wh(n)} alt="${esc(w.name)}"></div>`).join(''))+`<div class="hv" aria-hidden="true">${hvIn(w)}</div></div>`).join('');
 const track=document.getElementById('track'),strip=document.getElementById('strip');
+/* no celular não tem mouse: tocar numa foto escurece e mostra a ficha; tocar de novo, ou em outra, fecha */
+track.addEventListener('click',e=>{if(matchMedia('(hover:hover)').matches)return;const w=e.target.closest('.wk');if(!w)return;const was=w.classList.contains('on');track.querySelectorAll('.wk.on').forEach(x=>x.classList.remove('on'));if(!was){w.classList.add('on');w.querySelectorAll('.hv [data-s]').forEach(scr)}});
+
 track.innerHTML='<div id="lead"><nav id="menu" aria-label="menu"><a href="#work" id="go"><span class="pt">portfólio</span><span class="en">portfolio</span></a><a href="#sobre" data-page="p-sobre"><span class="pt">sobre mim</span><span class="en">about</span></a><a href="#featured" data-page="p-feat">featured</a><a href="#contato" data-page="p-contato"><span class="pt">contato</span><span class="en">contact</span></a></nav></div>'+tiles+tiles;
 const lead=document.getElementById('lead');
 /* bershka: as 8 miniaturas vêm de um vídeo só (uma grade 4x2 já montada), desenhado num canvas.
@@ -380,8 +389,14 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){const b=document.getElementB
 /* contato: por enquanto o enviar abre o e-mail já preenchido com os dados; o envio direto entra quando o site for pro domínio */
 document.getElementById('cform').addEventListener('submit',e=>{e.preventDefault();const f=e.target;
   if(!f.reportValidity())return;
-  const nome=f.nome.value.trim(),email=f.email.value.trim(),msg=f.msg.value.trim();
-  location.href='mailto:contato@anthonyaraujo.com?subject='+encodeURIComponent('contato pelo site — '+nome)+'&body='+encodeURIComponent(msg+'\n\n'+nome+'\n'+email)});
+  const nome=f.nome.value.trim(),email=f.email.value.trim(),msg=f.msg.value.trim(),st=document.getElementById('cst'),en=document.documentElement.lang==='en',bt=f.querySelector('.send');
+  /* a mensagem vai direto pro contato@ por um serviço gratuito de formulário; responder o e-mail responde pra pessoa */
+  if(f._honey.value)return;
+  bt.disabled=true;st.textContent=en?'sending…':'enviando…';
+  fetch('https://formsubmit.co/ajax/contato@anthonyaraujo.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({nome,email,mensagem:msg,_replyto:email,_subject:'contato pelo site — '+nome,_template:'table',_captcha:'false'})})
+   .then(r=>r.json()).then(d=>{if(d.success===true||d.success==='true'){f.reset();st.textContent=en?'sent. thank you':'enviado. obrigado'}else throw 0})
+   .catch(()=>{st.textContent=en?'did not send. write to contato@anthonyaraujo.com':'não enviou. escreva pra contato@anthonyaraujo.com'})
+   .finally(()=>{bt.disabled=false})});
 
 /* esfera de partículas: anda com a esteira, bate na borda esquerda
    e as partículas se reorganizam em duas faixas, em cima e embaixo, deixando o meio livre */
