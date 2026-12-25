@@ -12,7 +12,7 @@
 <style>
 @font-face{font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-400.woff2) format("woff2")}
 @font-face{font-family:"IBM Plex Mono";font-weight:400;font-display:swap;src:url(fonts/ibm-plex-mono-400.woff2) format("woff2")}
-:root{--bg:#050505;--ink:#f3f1ec;--dim:rgba(243,241,236,.62);--line:rgba(243,241,236,.16);--acc:#e9a55b;--acc-ink:#140c03}
+:root{--bg:#000;--ink:#f3f1ec;--dim:rgba(243,241,236,.62);--line:rgba(243,241,236,.16);--acc:#e9a55b;--acc-ink:#140c03}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
@@ -40,6 +40,7 @@ section{padding:88px 0}
 .hero h1{font-size:clamp(34px,9vw,76px);line-height:1.02;max-width:11em}
 .hero h1 em{font-style:normal;color:var(--acc)}
 .hero .auth{margin-top:18px;font:400 11px/1.5 "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);opacity:.8}
+.hero .mich{margin:16px 0 0;font:400 11px/1.6 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);opacity:.75}
 .hero p{margin:14px 0 0;color:var(--dim);font-size:clamp(16px,2.2vw,20px);max-width:24em}
 .hero .cta{position:relative;z-index:2;padding:0 20px 8px;margin-top:-6%;display:flex;flex-wrap:wrap;gap:12px}
 @media(min-width:900px){
@@ -72,7 +73,11 @@ section{padding:88px 0}
 .rail::-webkit-scrollbar{display:none}
 .rail figure{flex:none;margin:0;height:var(--h);scroll-snap-align:start}
 .rail img,.rail video{display:block;height:var(--h);width:auto;max-width:none;border-radius:4px;background:#111}
-@media(min-width:900px){.rail{--h:560px;padding:48px max(20px,calc((100% - 1120px)/2)) 8px;gap:14px;scroll-snap-type:none;scrollbar-width:thin}}
+@media(min-width:900px){.rail{--h:560px;padding:48px max(20px,calc((100% - 1120px)/2)) 8px;gap:14px;scroll-snap-type:none;scrollbar-width:none;scroll-behavior:smooth}}
+/* setas: só no computador, pra passar a fileira de lado */
+.gwrap{position:relative}.ga{display:none}
+@media(min-width:900px){.ga{display:flex;align-items:center;justify-content:center;position:absolute;top:328px;transform:translateY(-50%);z-index:3;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(5,5,5,.55);backdrop-filter:blur(6px);cursor:pointer;padding:0;transition:opacity .25s}.ga:hover{background:rgba(5,5,5,.85);border-color:#fff}.gp{left:16px}.gn{right:16px}.ga[hidden]{display:flex;opacity:0;pointer-events:none}}
+#st .wab{display:inline-flex;margin-top:12px;background:#25d366;color:#fff}#st span{display:block}
 /* o que entra + como funciona */
 .obj{padding:0}
 .obj .og{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -118,6 +123,8 @@ footer a{text-decoration:none}
 /* barra fixa no celular: o botão de orçamento sempre à mão */
 .bar{position:fixed;z-index:20;left:12px;right:80px;bottom:12px;display:none}
 .wa{position:fixed;z-index:21;right:14px;bottom:14px;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 30px rgba(0,0,0,.5);transition:transform .15s}.wa:hover{transform:scale(1.06)}
+/* no celular a bolinha só aparece depois da abertura, junto com a barra, pra não cobrir os botões */
+@media(max-width:899px){.wa{transition:opacity .25s,transform .25s}.wa.off{opacity:0;transform:translateY(20px);pointer-events:none}}
 .bar .btn{width:100%;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 @media(max-width:899px){
   section{padding:64px 0}
@@ -136,8 +143,9 @@ footer a{text-decoration:none}
     <div class="top"><b>anthony araújo</b><b>gastronomia · são paulo</b></div>
     <h1>conteúdo que faz o cliente <em>querer</em> o seu prato.</h1>
     <p>foto e vídeo para restaurantes, do salão ao delivery: cardápio, app e instagram. tudo editado em até 48 horas.</p>
+    <p class="mich">já trabalhamos com restaurante premiado pelo guia michelin.</p>
   </div>
-  <div class="ph"><img src="img/hero.jpg" width="1610" height="2400" alt="peixe sobre purê verde com ervas, servido em pote de cerâmica com tampa"></div>
+  <div class="ph"><img src="img/hero.jpg" width="1608" height="2400" alt="peixe sobre purê verde com ervas, servido em pote de cerâmica com tampa"></div>
   <div class="cta"><a class="btn" href="#orcamento">pedir orçamento</a><a class="btn gh" href="#fotos">ver trabalhos</a></div>
 </header>
 
@@ -168,18 +176,22 @@ footer a{text-decoration:none}
     <span class="eye">a solução</span>
     <h2 style="margin-top:12px">imagens que deixam o prato com a cara que ele tem.</h2>
   </div>
+  <div class="gwrap">
+  <button class="ga gp" type="button" aria-label="fotos anteriores"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="1.6"/></svg></button>
+  <button class="ga gn" type="button" aria-label="próximas fotos"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="#fff" stroke-width="1.6"/></svg></button>
   <div class="rail">
-      <figure><img src="img/g4.jpg" width="1107" height="1650" alt="camarão, purê de beterraba" loading="lazy"></figure>
-      <figure><img src="img/g6.jpg" width="1107" height="1650" alt="sashimi de atum" loading="lazy"></figure>
+      <figure><img src="img/g4.jpg" width="1105" height="1648" alt="camarão, purê de beterraba" loading="lazy"></figure>
+      <figure><img src="img/g6.jpg" width="1105" height="1648" alt="sashimi de atum" loading="lazy"></figure>
       <figure><video src="img/sandoca.mp4" poster="img/sandoca.jpg" width="540" height="960" style="aspect-ratio:540/960" muted loop playsinline preload="none" aria-label="sanduíches do sandoca na bandeja"></video></figure>
-      <figure><img src="img/g7.jpg" width="1107" height="1650" alt="peixe grelhado, flores comestíveis" loading="lazy"></figure>
-      <figure><video src="img/soul-1.mp4" poster="img/soul-1.jpg" width="600" height="900" style="aspect-ratio:600/900" muted loop playsinline preload="none" aria-label="sanduíches do soul botequim na mesa"></video></figure>
-      <figure><img src="img/g1.jpg" width="1107" height="1650" alt="carne, aspargos e vinho" loading="lazy"></figure>
-      <figure><img src="img/g3.jpg" width="1107" height="1650" alt="bolinho, molho e bacon" loading="lazy"></figure>
-      <figure><img src="img/g8.jpg" width="1107" height="1650" alt="polenta com cogumelos" loading="lazy"></figure>
+      <figure><img src="img/g7.jpg" width="1105" height="1648" alt="peixe grelhado, flores comestíveis" loading="lazy"></figure>
+      <figure><img src="img/g1.jpg" width="1105" height="1648" alt="carne, aspargos e vinho" loading="lazy"></figure>
+      <figure><img src="img/g3.jpg" width="1105" height="1648" alt="bolinho, molho e bacon" loading="lazy"></figure>
+      <figure><img src="img/g8.jpg" width="1105" height="1648" alt="polenta com cogumelos" loading="lazy"></figure>
       <figure><img src="img/flatties-2.jpg" width="1339" height="1650" alt="cookie e xícara de café na mão" loading="lazy"></figure>
+      <figure><img src="img/g5.jpg" width="1105" height="1648" alt="pães e tomates" loading="lazy"></figure>
+      <figure><video src="img/soul-1.mp4" poster="img/soul-1.jpg" width="600" height="900" style="aspect-ratio:600/900" muted loop playsinline preload="none" aria-label="sanduíches do soul botequim na mesa"></video></figure>
       <figure><video src="img/soul-2.mp4" poster="img/soul-2.jpg" width="600" height="900" style="aspect-ratio:600/900" muted loop playsinline preload="none" aria-label="carpaccio do soul botequim"></video></figure>
-      <figure><img src="img/g5.jpg" width="1107" height="1650" alt="pães e tomates" loading="lazy"></figure>
+  </div>
   </div>
 </section>
 
@@ -192,7 +204,7 @@ footer a{text-decoration:none}
       <li><img src="img/logo-sandoca.png" alt="sandoca" style="height:18px"></li>
       <li><img src="img/logo-soul.png" alt="soul botequim" style="height:24px"></li>
     </ul>
-    <p class="cnote">já trabalhamos com restaurantes premiados pelo guia michelin. equipe liderada por anthony araújo, fotógrafo com publicações na harper’s bazaar e na elle.</p>
+    <p class="cnote">equipe liderada por anthony araújo, fotógrafo com publicações na harper’s bazaar e na elle.</p>
   </div>
 </section>
 
@@ -301,16 +313,31 @@ footer a{text-decoration:none}
 const WA='5511914388492';if(WA){const w=document.getElementById('wa');w.href='https://wa.me/'+WA+'?text='+encodeURIComponent('oi anthony, vim pela página de gastronomia e quero um orçamento pro meu restaurante. [GASTRO]');w.target='_blank';w.rel='noopener'}
 /* a barra do celular some quando o formulário já está na tela */
 const bar=document.getElementById('bar');
-new IntersectionObserver(es=>es.forEach(e=>bar.classList.toggle('off',e.isIntersecting)),{threshold:.15}).observe(document.getElementById('orcamento'));
-/* o pedido vai direto pro contato@ pelo mesmo serviço do site; responder o e-mail responde pro restaurante */
+/* aparece só depois que os botões da abertura saem da tela, e some quando o formulário está visível */
+const vis={cta:true,form:false};const waB=document.getElementById('wa');const upB=()=>{bar.classList.toggle('off',vis.cta||vis.form);waB.classList.toggle('off',vis.cta)};upB();
+new IntersectionObserver(es=>es.forEach(e=>{vis[e.target.id==='orcamento'?'form':'cta']=e.isIntersecting;upB()}),{threshold:.15}).observe(document.getElementById('orcamento'));
+new IntersectionObserver(es=>es.forEach(e=>{vis.cta=e.isIntersecting;upB()}),{threshold:0}).observe(document.querySelector('.hero .cta'));
+/* formulário: manda pro contato@. se o serviço falhar ou demorar, oferece o whatsapp com tudo preenchido */
+const W3F_KEY=''; /* chave do web3forms: quando existir, o formulário passa a usar esse serviço */
 document.getElementById('gf').addEventListener('submit',e=>{e.preventDefault();const f=e.target,st=document.getElementById('st'),bt=f.querySelector('button');
   if(!f.reportValidity())return;if(f._honey.value)return;
   const nome=f.nome.value.trim(),rest=f.restaurante.value.trim(),email=f.email.value.trim(),msg=f.msg.value.trim(),need=[...f.querySelectorAll('[name=need]:checked')].map(x=>x.value).join(', ')||'não marcou';
+  const subject='[GASTRO] orçamento — '+rest;
   bt.disabled=true;st.textContent='enviando…';
-  fetch('https://formsubmit.co/ajax/contato@anthonyaraujo.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({nome,restaurante:rest,email,precisa:need,mensagem:msg,_replyto:email,_subject:'[GASTRO] orçamento — '+rest,_template:'table',_captcha:'false'})})
-   .then(r=>r.json()).then(d=>{if(d.success===true||d.success==='true'){f.reset();st.textContent='pedido enviado. a gente responde em breve.'}else throw 0})
-   .catch(()=>{st.textContent='não enviou. escreva pra contato@anthonyaraujo.com'})
-   .finally(()=>{bt.disabled=false})});
+  const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),10000);
+  const req=W3F_KEY
+    ?fetch('https://api.web3forms.com/submit',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:W3F_KEY,subject,from_name:'página de gastronomia',nome,restaurante:rest,email,precisa:need,mensagem:msg,botcheck:false})})
+    :fetch('https://formsubmit.co/ajax/contato@anthonyaraujo.com',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({nome,restaurante:rest,email,precisa:need,mensagem:msg,_replyto:email,_subject:subject,_template:'table',_captcha:'false'})});
+  req.then(r=>r.json()).then(d=>{if(d.success===true||d.success==='true'){f.reset();st.textContent='pedido enviado. a gente responde em breve.'}else throw 0})
+   .catch(()=>{const t='oi anthony, vim pela página de gastronomia e quero um orçamento.\nnome: '+nome+'\nrestaurante: '+rest+'\ne-mail: '+email+'\npreciso de: '+need+(msg?'\n'+msg:'')+'\n[GASTRO]';
+     st.textContent='';const p=document.createElement('span');p.textContent='não conseguimos enviar agora. mande pelo whatsapp, já vai preenchido:';const a=document.createElement('a');a.className='btn wab';a.textContent='mandar pelo whatsapp';a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(t);a.target='_blank';a.rel='noopener';st.append(p,a)})
+   .finally(()=>{clearTimeout(tm);bt.disabled=false})});
+
+/* setas da galeria: passam a fileira de lado e somem nas pontas */
+(()=>{const r=document.querySelector('.rail'),p=document.querySelector('.gp'),n=document.querySelector('.gn');if(!r||!p)return;
+const upd=()=>{p.hidden=r.scrollLeft<8;n.hidden=r.scrollLeft+r.clientWidth>=r.scrollWidth-8};
+p.onclick=()=>r.scrollBy({left:-r.clientWidth*.75});n.onclick=()=>r.scrollBy({left:r.clientWidth*.75});
+r.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd()})();
 
 /* vídeos da galeria: tocam mudos só quando aparecem na tela */
 (()=>{const vs=document.querySelectorAll('.rail video');if(!vs.length)return;const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
